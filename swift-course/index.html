@@ -1,0 +1,2126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swift and SwiftUI course</title>
+<meta name="claude:search" content="A hands-on course for learning Swift, SwiftUI and Xcode 27 by building small apps: a dice roller, a tip calculator, a recipes list, a habit tracker and a weather app, for iPhone and Mac. Each 20 to 30 minute lesson has short steps with highlighted code changes, a break-it exercise, challenges and a quiz, plus Swift cheat sheets for C and Python programmers and design and code review checklists. Like a build-first programming tutorial track.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121317);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#585d68,#a3a8b3);
+--line:light-dark(#e3e5e9,#2a2d35);--panel:light-dark(#f5f6f8,#1b1d23);--or:#f05138;--orsoft:light-dark(#fde7e2,#3a1d16);
+--blue:light-dark(#0a62d0,#62a8ff);--codebg:light-dark(#f6f7f9,#17191f);--ok:light-dark(#137a3a,#4cc777);--bad:light-dark(#c0261b,#ff6b5e);
+--addbg:light-dark(#fff1c7,#3b3214);
+--k:light-dark(#9b2393,#fc5fa3);--t:light-dark(#0b6b8a,#5dd8ff);--s:light-dark(#c41a16,#fc6a5d);--n:light-dark(#1c00cf,#d0bf69);--c:light-dark(#5d6c79,#7f8c98);--a:light-dark(#815f03,#fd8f3f);
+--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;--mono:ui-monospace,"SF Mono",SFMono-Regular,"JetBrains Mono",Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--sans);overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:var(--blue)}
+h1,h2,h3{line-height:1.12;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800;line-height:1.05}
+h2{font-size:clamp(22px,2.6vw,27px);font-weight:750;margin:44px 0 12px}
+h3{font-size:18px;font-weight:700;margin:24px 0 8px}
+p,li{max-width:68ch}
+code{font:.9em var(--mono);background:var(--panel);padding:.1em .35em;border-radius:5px;overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}
+kbd{font:600 .85em var(--sans);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:.05em .45em;background:var(--panel);white-space:nowrap}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:8px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .brand{font-weight:750;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px;margin-inline-end:auto;white-space:nowrap}
+.top .bar{width:120px;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.top .bar i{display:block;height:100%;background:var(--or);width:0;transition:width .4s}
+.top .pct{font-size:13px;color:var(--mute);white-space:nowrap}
+#menuBtn{display:none;border:1px solid var(--line);background:var(--panel);border-radius:10px;min-height:44px;padding:0 14px;font-weight:600}
+.shell{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:calc(100vh - 58px)}
+nav.side{border-inline-end:1px solid var(--line);padding:18px 12px 40px;position:sticky;top:58px;align-self:start;max-height:calc(100vh - 58px);overflow:auto}
+nav.side h4{margin:18px 10px 6px;font-size:13px;color:var(--mute);font-weight:600}
+nav.side a{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15px;min-height:40px}
+nav.side a:hover{background:var(--panel)}
+nav.side a[aria-current]{background:var(--orsoft);font-weight:650}
+nav.side .dot{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--mute)}
+nav.side a.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+nav.side small{margin-inline-start:auto;color:var(--mute);font-size:12.5px}
+main{padding:0 0 80px}
+.page{display:none}.page.on{display:block}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(24px,4vw)}
+@media(max-width:900px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ #menuBtn{display:block}
+ nav.side{position:fixed;inset:58px 0 0 0;max-height:none;z-index:30;background:var(--bg);transform:translateX(-100%);transition:transform .25s;border:0}
+ nav.side.open{transform:none}
+ .top .bar{width:70px}
+}
+@media(max-width:420px){.top .bar{display:none}}
+
+/* hero */
+.hero{background:var(--or);color:#16181d;padding:clamp(28px,5vw,60px) max(24px,4vw)}
+.hero .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:18.5px;max-width:44ch;margin:16px 0 24px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:650;text-decoration:none;border:0}
+.btn.dark{background:#16181d;color:#fff}
+.btn.ghost{background:rgba(255,255,255,.35);color:#16181d}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.line{border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+@media(max-width:780px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:18px 0}
+.how div{border-top:3px solid var(--or);padding-top:10px}
+.how b{display:block;font-size:17px;margin-bottom:2px}
+.how span{color:var(--mute);font-size:15px}
+.lessons{display:grid;gap:10px;margin:18px 0;padding:0;list-style:none}
+.lessons a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink)}
+.lessons a:hover{border-color:var(--or)}
+.lessons .n{width:44px;height:44px;border-radius:12px;background:var(--panel);display:grid;place-items:center;font-weight:750;font-size:17px}
+.lessons a.done .n{background:var(--ok);color:#fff}
+.lessons b{display:block}.lessons small{color:var(--mute);font-size:14px}
+.lessons .tm{font-size:13.5px;color:var(--mute);white-space:nowrap}
+
+/* lesson preview card */
+.prev{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center;margin:28px 0 8px;padding:20px;border-radius:20px;background:var(--panel)}
+.prev .num{color:var(--or);font-weight:700;font-size:15px}
+.prev h1{margin:4px 0 10px}
+.prev p{margin:0 0 12px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chips li{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:13.5px}
+@media(max-width:600px){.prev{grid-template-columns:minmax(0,1fr)}.prev .mk{margin:0 auto}}
+
+/* phone mock */
+.mk{width:190px;aspect-ratio:9/18.5;border:8px solid #1d1f24;border-radius:32px;background:#f2f2f7;color:#111;padding:22px 10px 10px;overflow:hidden;font-family:var(--sans);box-shadow:0 16px 34px -22px rgba(0,0,0,.5);position:relative}
+.mk:before{content:"";position:absolute;top:6px;left:50%;width:46px;height:12px;margin-left:-23px;border-radius:8px;background:#1d1f24}
+.mk .tt{font-weight:800;font-size:20px;margin:8px 4px 8px}
+.mk .grp{background:#fff;border-radius:10px;overflow:hidden;margin-bottom:8px}
+.mk .r{display:flex;align-items:center;gap:7px;padding:6px 8px;border-bottom:1px solid #eee;font-size:11.5px}
+.mk .r:last-child{border:0}
+.mk .ic{width:22px;height:22px;border-radius:6px;flex:none}
+.mk .r i{flex:1;font-style:normal}
+.mk .r b{font-weight:650;display:block}.mk .r em{font-style:normal;color:#888;font-size:10px}
+.mk .ck{width:16px;height:16px;border-radius:50%;border:1.6px solid #c7c7cc;flex:none}
+.mk .ck.on{border:0}
+.mk .ctr{display:grid;place-items:center;text-align:center;height:100%;align-content:center;gap:12px}
+.mk .pill{display:inline-block;padding:7px 18px;border-radius:99px;font-weight:650;font-size:12.5px}
+.mk.mac{width:100%;max-width:200px;aspect-ratio:4/3;border-width:6px;border-radius:12px;padding:0;display:grid;grid-template-columns:42% 58%}
+.mk.mac:before{display:none}
+
+/* steps */
+ol.st{list-style:none;counter-reset:s;padding:0;margin:16px 0}
+ol.st>li{counter-increment:s;position:relative;padding-inline-start:44px;margin:0 0 22px;max-width:none}
+ol.st>li:before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+ol.st>li>p{margin:0 0 6px}
+.see{font-size:14.5px;color:var(--ok);font-weight:600;margin:4px 0 0}
+.see:before{content:"✓ "}
+
+/* code */
+.code{border:1px solid var(--line);border-radius:14px;background:var(--codebg);margin:10px 0;overflow:hidden}
+.code .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 4px 14px;border-bottom:1px solid var(--line);font:600 13px var(--sans);color:var(--mute)}
+.code .hd button{border:0;background:transparent;border-radius:8px;min-height:36px;padding:0 12px;font-weight:600;font-size:13px;color:var(--blue)}
+.code .hd button:hover{background:var(--panel)}
+.code pre{margin:0;padding:12px 0;font:13.5px/1.55 var(--mono);tab-size:4;font-variant-ligatures:none}
+.code pre code{background:none;padding:0;font:inherit;overflow-wrap:normal;display:block;width:max-content;min-width:100%}
+.ln{display:block;padding:0 16px;white-space:pre;min-height:1.55em}
+.ln.add{background:var(--addbg);box-shadow:inset 3px 0 var(--or)}
+.k{color:var(--k);font-weight:600}.t{color:var(--t)}.s{color:var(--s)}.n{color:var(--n)}.c{color:var(--c);font-style:italic}.a{color:var(--a)}
+.legend{font-size:13.5px;color:var(--mute);margin:6px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;background:var(--addbg);box-shadow:inset 3px 0 var(--or);vertical-align:-1px;margin-inline-end:6px}
+
+/* boxes */
+.cp{border-inline-start:4px solid var(--blue);background:var(--panel);border-radius:0 12px 12px 0;padding:10px 14px;margin:14px 0;font-size:15.5px}
+.cp b:first-child{display:block;font-size:14px;color:var(--blue);margin-bottom:2px}
+.cp p{margin:.2em 0}
+details.why{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:12px 0;background:var(--bg)}
+details.why summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center;color:var(--blue)}
+details.why[open]{padding-bottom:10px}
+details.why p{margin:.4em 0}
+.note{border-radius:14px;padding:12px 16px;margin:16px 0;background:var(--orsoft)}
+.note b:first-child{display:block;margin-bottom:2px}
+.note p{margin:.3em 0}
+
+.act{border-radius:16px;padding:16px 18px;margin:22px 0;border:2px solid var(--line)}
+.act h3{margin:0 0 6px;font-size:18px}
+.act.brk{border-color:var(--bad)}.act.brk h3{color:var(--bad)}
+.act.chg{border-color:var(--blue)}.act.chg h3{color:var(--blue)}
+.act.chl{border-color:var(--or)}.act.chl h3{color:var(--or)}
+.act ol{margin:6px 0;padding-inline-start:22px}
+.act li{margin:6px 0}
+.lvl{font-size:12.5px;font-weight:700;border-radius:99px;padding:1px 8px;margin-inline-start:6px;background:var(--panel);color:var(--mute);white-space:nowrap}
+.err{font:13.5px/1.5 var(--mono);background:color-mix(in srgb,var(--bad) 10%,var(--bg));border-radius:8px;padding:8px 12px;margin:8px 0;overflow-wrap:anywhere}
+
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:650;background:var(--panel)}
+td code{white-space:nowrap}
+ul.check{list-style:none;padding:0}
+ul.check li{padding:8px 0 8px 32px;position:relative;border-bottom:1px solid var(--line)}
+ul.check li:before{content:"";position:absolute;left:2px;top:11px;width:18px;height:18px;border:2px solid var(--mute);border-radius:5px}
+
+/* quiz */
+.quiz{margin:36px 0;padding:20px;border-radius:16px;background:var(--panel)}
+.quiz h3{margin-top:0}
+.qq{margin:18px 0 0}
+.qq p{font-weight:600;margin:0 0 8px}
+.qq .opts{display:grid;gap:8px}
+.qq button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;min-height:46px;font-size:15.5px}
+.qq button:hover:not(:disabled){border-color:var(--blue)}
+.qq button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.qq button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.qq button:disabled{cursor:default;color:var(--ink)}
+.qq .why{margin:8px 0 0;font-size:15px;color:var(--mute)}
+.qq .tag{font-size:12px;font-weight:700;color:var(--mute);margin-inline-start:8px;background:var(--bg);border-radius:99px;padding:1px 8px}
+.score{font-weight:650;margin-top:14px}
+
+.endnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:44px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+#doneBtn.is{background:var(--ok);color:#fff;border-color:var(--ok)}
+
+/* modifier demo */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;margin:12px 0}
+.demo .stage{display:grid;place-items:center;min-height:150px;background:var(--panel);border-radius:14px;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:14px 14px}
+.demo .box{font:600 20px var(--sans);display:inline-block;transition:all .35s;outline:2px dashed transparent}
+.demo .box.a{background:var(--or);color:#16181d;padding:16px}
+.demo .box.b{background:transparent;padding:16px;outline-color:var(--mute)}
+.demo .box.b span{background:var(--or);color:#16181d}
+.demo .box span{transition:background .35s}
+.demo pre{margin:0;font:14px/1.6 var(--mono);background:var(--codebg);padding:12px 14px;border-radius:10px}
+.demo .cap{font-size:14px;color:var(--mute);margin:8px 0 0}
+@media(max-width:620px){.demo{grid-template-columns:minmax(0,1fr)}}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top">
+  <button id="menuBtn" aria-expanded="false" aria-controls="side">Lessons</button>
+  <a class="brand" href="#home">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#f05138"/><path d="M7 15c3 3 8 4 12 1-3 0-6-2-9-5 2 1 4 2 6 2-3-2-5-4-6-6 3 2 6 5 9 6 1-2 0-4-1-5 2 1 3 4 2 6 1 1 1 2 1 3-1-1-2-1-3-1-3 2-7 2-11-1z" fill="#fff"/></svg>
+    Swift course
+  </a>
+  <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+  <span class="pct" id="pct">0 of 10 done</span>
+</header>
+
+<div class="shell">
+<nav class="side" id="side" aria-label="Lessons">
+  <a href="#home" data-p="home"><span class="dot">⌂</span>Start here</a>
+  <h4>Lessons</h4>
+  <a href="#setup" data-p="setup"><span class="dot">0</span>Hello on your iPhone<small>15m</small></a>
+  <a href="#dice" data-p="dice"><span class="dot">1</span>Dice roller<small>25m</small></a>
+  <a href="#tips" data-p="tips"><span class="dot">2</span>Tip calculator<small>25m</small></a>
+  <a href="#recipes" data-p="recipes"><span class="dot">3</span>Recipes list<small>30m</small></a>
+  <a href="#habits-data" data-p="habits-data"><span class="dot">4</span>Habits: saving data<small>30m</small></a>
+  <a href="#habits-design" data-p="habits-design"><span class="dot">5</span>Habits: make it beautiful<small>30m</small></a>
+  <a href="#weather" data-p="weather"><span class="dot">6</span>Weather from the internet<small>30m</small></a>
+  <a href="#habits-mac" data-p="habits-mac"><span class="dot">7</span>Habits on Mac and iPhone<small>30m</small></a>
+  <a href="#review" data-p="review"><span class="dot">8</span>Review code with an agent<small>40m</small></a>
+  <a href="#capstone" data-p="capstone"><span class="dot">★</span>Your own app</a>
+  <h4>Read on your iPhone</h4>
+  <a href="#swift-sheet" data-p="swift-sheet"><span class="dot">S</span>Swift for C and Python</a>
+  <a href="#checklists" data-p="checklists"><span class="dot">✓</span>Checklists</a>
+</nav>
+
+<main id="main">
+
+<!-- ================= HOME ================= -->
+<section class="page" id="p-home">
+  <div class="hero">
+    <div class="in">
+      <div>
+        <h1>Build 6 apps, learn Swift and SwiftUI on the way</h1>
+        <p>Short lessons, real apps on your iPhone and Mac from day one. Made for people who already code in C, Python, HTML and CSS.</p>
+        <div class="cta">
+          <a class="btn dark" id="startBtn" href="#setup">Start lesson 0</a>
+          <a class="btn ghost" href="#swift-sheet">Swift cheat sheet</a>
+        </div>
+      </div>
+      <svg viewBox="0 0 760 470" role="img" aria-label="A Mac running Xcode next to an iPhone showing the habit tracker you build in lessons 4 to 7">
+        <defs>
+          <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23262d"/><stop offset="1" stop-color="#1a1c21"/></linearGradient>
+          <linearGradient id="alu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e9ec"/><stop offset="1" stop-color="#b9bac0"/></linearGradient>
+          <linearGradient id="bodyG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2c31"/><stop offset="1" stop-color="#111215"/></linearGradient>
+        </defs>
+        <ellipse cx="350" cy="440" rx="330" ry="16" fill="#000" opacity=".16"/>
+        <rect x="40" y="20" width="580" height="380" rx="20" fill="#0d0e10"/>
+        <rect x="54" y="34" width="552" height="352" rx="8" fill="url(#scr)"/>
+        <rect x="54" y="34" width="552" height="30" rx="8" fill="#2d3038"/>
+        <circle cx="72" cy="49" r="5" fill="#ff5f57"/><circle cx="88" cy="49" r="5" fill="#febc2e"/><circle cx="104" cy="49" r="5" fill="#28c840"/>
+        <rect x="250" y="41" width="170" height="16" rx="8" fill="#3a3e47"/>
+        <path d="M262 45l7 4-7 4z" fill="#d7d9de"/>
+        <text x="278" y="53" font-family="-apple-system,Inter,sans-serif" font-size="10" fill="#d7d9de">Habits ▸ iPhone</text>
+        <rect x="54" y="64" width="110" height="322" fill="#202228"/>
+        <g font-family="-apple-system,Inter,sans-serif" font-size="10.5" fill="#aeb2bb">
+          <text x="66" y="86">▾ Habits</text>
+          <text x="78" y="106" fill="#fff">HabitsApp</text>
+          <rect x="62" y="114" width="96" height="18" rx="4" fill="#0a62d0"/>
+          <text x="78" y="127" fill="#fff">HabitRow</text>
+          <text x="78" y="148">Habit</text>
+          <text x="78" y="168">ContentView</text>
+        </g>
+        <g font-family="ui-monospace,Menlo,JetBrains Mono,monospace" font-size="11.2">
+          <text x="176" y="88"><tspan fill="#fc5fa3">struct</tspan><tspan fill="#5dd8ff"> HabitRow</tspan><tspan fill="#e6e6e6">: </tspan><tspan fill="#d0a8ff">View</tspan><tspan fill="#e6e6e6"> {</tspan></text>
+          <text x="190" y="108"><tspan fill="#fc5fa3">let</tspan><tspan fill="#e6e6e6"> habit: </tspan><tspan fill="#5dd8ff">Habit</tspan></text>
+          <text x="190" y="136"><tspan fill="#fc5fa3">var</tspan><tspan fill="#e6e6e6"> body: </tspan><tspan fill="#fc5fa3">some</tspan><tspan fill="#d0a8ff"> View</tspan><tspan fill="#e6e6e6"> {</tspan></text>
+          <text x="204" y="156"><tspan fill="#d0a8ff">HStack</tspan><tspan fill="#e6e6e6"> {</tspan></text>
+          <text x="218" y="176"><tspan fill="#d0a8ff">Image</tspan><tspan fill="#e6e6e6">(systemName: habit.symbol)</tspan></text>
+          <text x="218" y="196"><tspan fill="#d0a8ff">Text</tspan><tspan fill="#e6e6e6">(habit.name)</tspan></text>
+          <text x="232" y="214"><tspan fill="#e6e6e6">.</tspan><tspan fill="#a167e6">font</tspan><tspan fill="#e6e6e6">(.headline)</tspan></text>
+          <text x="218" y="234"><tspan fill="#d0a8ff">Spacer</tspan><tspan fill="#e6e6e6">()</tspan></text>
+          <text x="204" y="254" fill="#e6e6e6">}</text>
+          <text x="190" y="274" fill="#e6e6e6">}</text>
+          <text x="176" y="294" fill="#e6e6e6">}</text>
+        </g>
+        <rect x="410" y="64" width="196" height="322" fill="#2a2d34"/>
+        <rect x="460" y="88" width="96" height="190" rx="16" fill="#f2f2f7"/>
+        <rect x="468" y="112" width="80" height="22" rx="6" fill="#fff"/>
+        <rect x="472" y="116" width="14" height="14" rx="4" fill="#0a84ff"/>
+        <rect x="491" y="119" width="34" height="5" rx="2.5" fill="#222"/>
+        <circle cx="539" cy="123" r="5" fill="#34c759"/>
+        <rect x="468" y="138" width="80" height="22" rx="6" fill="#fff"/>
+        <rect x="472" y="142" width="14" height="14" rx="4" fill="#ff9500"/>
+        <rect x="491" y="145" width="28" height="5" rx="2.5" fill="#222"/>
+        <circle cx="539" cy="149" r="4.5" fill="none" stroke="#aaa" stroke-width="1.5"/>
+        <text x="508" y="300" text-anchor="middle" font-family="-apple-system,Inter,sans-serif" font-size="10" fill="#aeb2bb">Live preview</text>
+        <path d="M10 400h640l-26 26H36z" fill="url(#alu)"/>
+        <rect x="290" y="400" width="80" height="7" rx="3.5" fill="#a5a6ac"/>
+        <g transform="translate(560 90) rotate(6)">
+          <rect x="0" y="0" width="170" height="350" rx="30" fill="url(#bodyG)"/>
+          <rect x="7" y="7" width="156" height="336" rx="24" fill="#f2f2f7"/>
+          <rect x="60" y="16" width="50" height="14" rx="7" fill="#0d0e10"/>
+          <text x="20" y="62" font-family="-apple-system,Inter,sans-serif" font-size="20" font-weight="800" fill="#111">Habits</text>
+          <rect x="16" y="74" width="138" height="56" rx="12" fill="#fff"/>
+          <circle cx="40" cy="102" r="15" fill="none" stroke="#e5e5ea" stroke-width="5"/>
+          <circle cx="40" cy="102" r="15" fill="none" stroke="#f05138" stroke-width="5" stroke-linecap="round" stroke-dasharray="63 95" transform="rotate(-90 40 102)"/>
+          <text x="64" y="98" font-family="-apple-system,Inter,sans-serif" font-size="11" font-weight="700" fill="#111">2 of 3 today</text>
+          <text x="64" y="113" font-family="-apple-system,Inter,sans-serif" font-size="9.5" fill="#777">1 to go</text>
+          <rect x="16" y="140" width="138" height="132" rx="12" fill="#fff"/>
+          <g font-family="-apple-system,Inter,sans-serif">
+            <rect x="24" y="150" width="26" height="26" rx="7" fill="#0a84ff"/><path d="M37 155c-4 6-6 8-6 11a6 6 0 0012 0c0-3-2-5-6-11z" fill="#fff"/>
+            <text x="58" y="161" font-size="11" font-weight="700" fill="#111">Drink water</text><text x="58" y="173" font-size="9" fill="#888">12 day streak</text>
+            <circle cx="138" cy="163" r="9" fill="#0a84ff"/><path d="M133.5 163l3 3 5.5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <line x1="58" y1="186" x2="154" y2="186" stroke="#eee"/>
+            <rect x="24" y="194" width="26" height="26" rx="7" fill="#34c759"/><path d="M31 213c2-8 7-12 13-12-1 7-5 11-13 12z" fill="#fff"/>
+            <text x="58" y="205" font-size="11" font-weight="700" fill="#111">Read 20 pages</text><text x="58" y="217" font-size="9" fill="#888">4 day streak</text>
+            <circle cx="138" cy="207" r="9" fill="#34c759"/><path d="M133.5 207l3 3 5.5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <line x1="58" y1="230" x2="154" y2="230" stroke="#eee"/>
+            <rect x="24" y="238" width="26" height="26" rx="7" fill="#ff9500"/><circle cx="37" cy="246" r="3" fill="#fff"/><path d="M33 262l3-9 4 3 1 6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <text x="58" y="249" font-size="11" font-weight="700" fill="#111">Go for a run</text><text x="58" y="261" font-size="9" fill="#888">Start today</text>
+            <circle cx="138" cy="251" r="8.5" fill="none" stroke="#c7c7cc" stroke-width="1.8"/>
+          </g>
+          <rect x="52" y="326" width="66" height="4" rx="2" fill="#111"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h2>How each lesson works</h2>
+    <div class="how">
+      <div><b>Preview on your iPhone</b><span>2 minutes: what you'll build and what's new.</span></div>
+      <div><b>Build on your Mac</b><span>Short steps. Changed lines are highlighted. Run after every step.</span></div>
+      <div><b>Break it, change it</b><span>Cause an error on purpose, then make the app yours.</span></div>
+      <div><b>3 challenges and a quiz</b><span>Two easy, one harder. The quiz works on your iPhone.</span></div>
+    </div>
+
+    <h2>The lessons, about 4 hours of building</h2>
+    <ol class="lessons" id="homeList"></ol>
+
+    <div class="note"><b>Before you start</b><p>Xcode 27 needs a Mac with Apple silicon (M1 or newer) running macOS Tahoe 26.6 or later. A free Apple Account is enough to put your apps on your own iPhone.</p></div>
+    <p>Open the "Why?" boxes only when you want the explanation. Your progress saves in each browser separately.</p>
+  </div>
+</section>
+
+<!-- ================= 0 SETUP ================= -->
+<section class="page" id="p-setup"><div class="wrap">
+  <div class="prev">
+    <div class="mk"><div class="ctr">
+      <svg width="54" height="54" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#f05138"/><path d="M7 15c3 3 8 4 12 1-3 0-6-2-9-5 2 1 4 2 6 2-3-2-5-4-6-6 3 2 6 5 9 6 1-2 0-4-1-5 2 1 3 4 2 6 1 1 1 2 1 3-1-1-2-1-3-1-3 2-7 2-11-1z" fill="#fff"/></svg>
+      <b style="font-size:18px">Hello, Alex!</b>
+    </div></div>
+    <div>
+      <div class="num">Lesson 0 · 15 minutes</div>
+      <h1>Hello on your iPhone</h1>
+      <p>Install Xcode 27, make an app, and run it in the simulator, on your Mac and on your own iPhone.</p>
+      <ul class="chips"><li>Xcode 27</li><li>Device Hub</li><li>Previews</li><li>Signing</li></ul>
+    </div>
+  </div>
+
+  <h2>Set up</h2>
+  <ol class="st">
+    <li><p>Install <b>Xcode</b> from the Mac App Store. You need an Apple silicon Mac with <b>macOS Tahoe 26.6 or later</b>. The download is large.</p></li>
+    <li><p>Open Xcode, then <b>Xcode → Settings → Apple Accounts</b>. Press <b>+</b> and sign in.</p></li>
+    <li><p><b>File → New → Project…</b>, click <b>Choose Template</b>, pick <b>Multiplatform → App</b>. Name it <code>Hello</code>, set Team to your name, Organization Identifier to <code>com.yourname</code>. Keep the other defaults.</p>
+      <details class="why"><summary>Why "Choose Template"?</summary><p>In Xcode 27, choosing plain <b>App</b> creates a project instantly and you name it later with <b>File → Save Project</b>. The template sheet lets you pick Multiplatform, so one project runs on iPhone, iPad and Mac.</p></details></li>
+    <li><p>Open <code>ContentView.swift</code>. Change the two highlighted lines and add the third:</p>
+      <div class="code"><pre data-file="ContentView.swift"><code>import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack {
++            Image(systemName: "swift")
+                .imageScale(.large)
++                .foregroundStyle(.orange)
++            Text("Hello, Alex!")
+        }
+        .padding()
+    }
+}
+
+#Preview {
+    ContentView()
+}</code></pre></div>
+      <p class="see">The preview on the right updates as you type. No preview? Use Editor → Canvas.</p></li>
+  </ol>
+
+  <h2>Run it in three places</h2>
+  <ol class="st">
+    <li><p>In the toolbar, pick an iPhone simulator as the run destination and press <kbd>⌘R</kbd>.</p><p class="see">The simulator runs inside Xcode 27's new Device Hub window.</p></li>
+    <li><p>Pick <b>My Mac</b> as the destination and press <kbd>⌘R</kbd> again.</p><p class="see">The same code is now a real Mac app.</p></li>
+    <li><p>Open Device Hub (<b>Xcode → Open Developer Tool → Device Hub</b>). Connect your iPhone with a cable, or on iOS 27 use <b>+ → Pair Nearby Device…</b>. Click <b>Pair</b> and accept on the phone.</p></li>
+    <li><p>On the iPhone: <b>Settings → Privacy &amp; Security → Developer Mode</b>, turn it on, and let the phone restart.</p></li>
+    <li><p>In Xcode, click <b>Set Up Signing</b> if it appears. Otherwise: project → target → <b>Signing &amp; Capabilities</b> → tick Automatically manage signing → choose your Team.</p></li>
+    <li><p>Pick your iPhone as the destination and press <kbd>⌘R</kbd>.</p><p class="see">Your app is on your phone.</p>
+      <details class="why"><summary>It says "Untrusted Developer"</summary><p>On the iPhone, go to <b>Settings → General → VPN &amp; Device Management</b>, tap your Apple Account and trust it. Then run again.</p></details></li>
+  </ol>
+  <div class="cp"><b>Free account limits</b><p>Up to 3 of your apps on a device at a time, and they stop opening after 7 days. Run again from Xcode to renew. TestFlight and the App Store need the paid Developer Program.</p></div>
+
+  <div class="act brk"><h3>Break it</h3><p>Delete the closing <code>"</code> after <code>Hello, Alex!</code>. Read the red error, then put it back.</p><div class="err">Unterminated string literal</div><p>Click the red mark next to the line to see the full message. Many errors come with a <b>Fix</b> button.</p></div>
+  <div class="act chg"><h3>Change it</h3><p>Use your name. Add a second <code>Text</code> under it with your favourite language.</p></div>
+  <div class="act chl"><h3>Challenges</h3><ol>
+    <li>Add a dark-mode preview: <code>#Preview("Dark") { ContentView().preferredColorScheme(.dark) }</code> <span class="lvl">easy</span></li>
+    <li>Find another symbol with <kbd>⇧⌘L</kbd> (the Library) and use it. <span class="lvl">easy</span></li>
+    <li>Make the text big and bold with <code>.font(.largeTitle.bold())</code>, then try <code>.title</code> and <code>.caption</code>. Which looks best? <span class="lvl">harder</span></li>
+  </ol></div>
+  <div class="quiz" data-q="setup"></div>
+</div></section>
+
+<!-- ================= 1 DICE ================= -->
+<section class="page" id="p-dice"><div class="wrap">
+  <div class="prev">
+    <div class="mk"><div class="ctr">
+      <svg width="90" height="90" viewBox="0 0 90 90" aria-hidden="true"><rect x="5" y="5" width="80" height="80" rx="18" fill="#ff9500"/><g fill="#fff"><circle cx="27" cy="27" r="7"/><circle cx="63" cy="27" r="7"/><circle cx="45" cy="45" r="7"/><circle cx="27" cy="63" r="7"/><circle cx="63" cy="63" r="7"/></g></svg>
+      <b style="font-size:16px">You rolled 5</b>
+      <span class="pill" style="background:#ff9500;color:#fff">Roll</span>
+    </div></div>
+    <div>
+      <div class="num">Lesson 1 · 25 minutes</div>
+      <h1>Dice roller</h1>
+      <p>Tap Roll, the die changes with an animation. Your first app with state.</p>
+      <ul class="chips"><li>Views and modifiers</li><li>Stacks</li><li>@State</li><li>Button</li><li>Animation</li><li>let, var</li></ul>
+    </div>
+  </div>
+
+  <h2>Build it</h2>
+  <ol class="st">
+    <li><p>Make a new Multiplatform App project called <code>Dice</code>, the same way as lesson 0.</p></li>
+    <li><p>Replace the body of <code>ContentView</code> with a die and a label:</p>
+      <div class="code"><pre data-file="ContentView.swift"><code>import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
++        VStack(spacing: 32) {
++            Image(systemName: "die.face.1.fill")
++                .font(.system(size: 120))
++                .foregroundStyle(.orange)
++            Text("You rolled 1")
++                .font(.title2.bold())
++        }
++        .padding()
+    }
+}
+
+#Preview {
+    ContentView()
+}</code></pre></div>
+      <p class="see">An orange die with one dot.</p></li>
+    <li><p>Add a value that can change, and a button that changes it:</p>
+      <div class="code"><pre data-file="ContentView.swift"><code>struct ContentView: View {
++    @State private var value = 1
+
+    var body: some View {
+        VStack(spacing: 32) {
++            Image(systemName: "die.face.\(value).fill")
+                .font(.system(size: 120))
+                .foregroundStyle(.orange)
++            Text("You rolled \(value)")
+                .font(.title2.bold())
++            Button("Roll") {
++                value = Int.random(in: 1...6)
++            }
++            .buttonStyle(.glassProminent)
++            .controlSize(.large)
+        }
+        .padding()
+    }
+}</code></pre></div>
+      <p class="see">In the preview, click Roll. The die changes.</p></li>
+    <li><p>Animate the change:</p>
+      <div class="code"><pre data-file="ContentView.swift"><code>            Image(systemName: "die.face.\(value).fill")
+                .font(.system(size: 120))
+                .foregroundStyle(.orange)
++                .contentTransition(.symbolEffect(.replace))
+            Text("You rolled \(value)")
+                .font(.title2.bold())
++                .contentTransition(.numericText())
+            Button("Roll") {
++                withAnimation(.snappy) {
+                    value = Int.random(in: 1...6)
++                }
+            }</code></pre></div>
+      <p class="see">Run it on your iPhone. The die and number animate.</p></li>
+  </ol>
+
+  <div class="cp"><b>Coming from C and Python</b>
+    <p><code>let</code> is a constant, <code>var</code> a variable. Types are inferred: <code>var value = 1</code> is an <code>Int</code>.</p>
+    <p><code>"\(value)"</code> is Python's <code>f"{value}"</code>. <code>Int.random(in: 1...6)</code> is <code>random.randint(1, 6)</code>; <code>1...6</code> includes 6, <code>1..&lt;6</code> doesn't.</p>
+  </div>
+  <details class="why"><summary>Why @State?</summary><p>A view is a <code>struct</code> that SwiftUI rebuilds often, so a plain property would be reset. <code>@State</code> stores the value outside the struct and redraws the view whenever it changes, like React's <code>useState</code>. You change data; the screen follows.</p></details>
+  <details class="why"><summary>Why does the order of modifiers matter?</summary>
+    <p>Each modifier wraps the view in a new one, so the order changes the result. Try it:</p>
+    <div class="demo">
+      <div><pre id="modCode"></pre><p class="cap" id="modCap"></p><button class="btn line" id="modSwap" type="button" style="margin-top:10px">Swap the order</button></div>
+      <div class="stage"><span class="box a" id="modBox"><span>Hello</span></span></div>
+    </div>
+  </details>
+
+  <div class="act brk"><h3>Break it</h3><p>Delete <code>@State private</code> so the line reads <code>var value = 1</code>.</p><div class="err">Cannot assign to property: 'self' is immutable</div><p>Views are structs, so they can't change their own properties. That's what <code>@State</code> fixes. Put it back.</p></div>
+  <div class="act chg"><h3>Change it</h3><p>Add <code>.padding().background(.orange.opacity(0.15))</code> to the <code>Text</code>, then swap the two modifiers. Watch the preview.</p></div>
+  <div class="act chl"><h3>Challenges</h3><ol>
+    <li>Show "Jackpot!" for a 6 and "Ouch" for a 1 using a <code>switch</code> expression: <code>let message = switch value { case 6: "Jackpot!" … }</code> <span class="lvl">easy</span></li>
+    <li>Roll two dice side by side in an <code>HStack</code> and show the sum. <span class="lvl">easy</span></li>
+    <li>Keep the last 5 rolls in <code>@State private var history: [Int] = []</code>, show them in a row, and show their average as a <code>Double</code>. <span class="lvl">harder</span></li>
+  </ol>
+  <details class="why"><summary>Hint for challenge 3</summary><p><code>history.append(value)</code>, then <code>if history.count > 5 { history.removeFirst() }</code>. Average: <code>Double(history.reduce(0, +)) / Double(history.count)</code>. Swift never converts <code>Int</code> to <code>Double</code> automatically.</p></details></div>
+  <div class="quiz" data-q="dice"></div>
+</div></section>
+
+<!-- ================= 2 TIPS ================= -->
+<section class="page" id="p-tips"><div class="wrap">
+  <div class="prev">
+    <div class="mk">
+      <div class="tt">Split the bill</div>
+      <div class="grp"><div class="r"><i>48.50</i></div><div class="r"><i style="display:flex;gap:2px"><span style="flex:1;background:#eee;border-radius:5px;text-align:center">10%</span><span style="flex:1;background:#fff;border:1px solid #ddd;border-radius:5px;text-align:center">15%</span><span style="flex:1;background:#eee;border-radius:5px;text-align:center">20%</span></i></div><div class="r"><i>2 people</i><span>− +</span></div></div>
+      <div class="grp"><div class="r" style="display:block"><em>Each person pays</em><b style="font-size:22px">$27.89</b></div></div>
+    </div>
+    <div>
+      <div class="num">Lesson 2 · 25 minutes</div>
+      <h1>Tip calculator</h1>
+      <p>Type a bill, pick a tip, split it. The total updates live.</p>
+      <ul class="chips"><li>Form</li><li>TextField, Picker, Stepper</li><li>Optionals</li><li>@Observable</li><li>Bindings ($)</li></ul>
+    </div>
+  </div>
+
+  <h2>Build it</h2>
+  <ol class="st">
+    <li><p>New Multiplatform App project <code>Tips</code>. Add a Swift file (<kbd>⌘N</kbd> → Swift File) named <code>TipModel.swift</code>:</p>
+      <div class="code"><pre data-file="TipModel.swift"><code>import Foundation
+import Observation
+
+@Observable
+class TipModel {
+    var billText = ""
+    var tipPercent = 15
+    var people = 2
+
+    var bill: Double {
+        Double(billText) ?? 0          // Double("abc") is nil, so use 0
+    }
+
+    var perPerson: Double {
+        let total = bill * (1 + Double(tipPercent) / 100)
+        return total / Double(people)
+    }
+}</code></pre></div></li>
+    <li><p>Replace <code>ContentView</code> with a form:</p>
+      <div class="code"><pre data-file="ContentView.swift"><code>import SwiftUI
+
+struct ContentView: View {
+    @State private var model = TipModel()
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Bill") {
+                    TextField("Amount", text: $model.billText)
+                    Picker("Tip", selection: $model.tipPercent) {
+                        ForEach([10, 15, 20, 25], id: \.self) { Text("\($0)%") }
+                    }
+                    .pickerStyle(.segmented)
+                    Stepper("\(model.people) people", value: $model.people, in: 1...20)
+                }
+                Section("Each person pays") {
+                    Text(model.perPerson, format: .currency(code: "USD"))
+                        .font(.largeTitle.bold())
+                }
+            }
+            .navigationTitle("Split the bill")
+        }
+    }
+}
+
+#Preview {
+    ContentView()
+}</code></pre></div>
+      <p class="see">Type 48.50 in the preview. The amount per person appears.</p></li>
+    <li><p>Move the inputs into their own view. It edits the same model, so it uses <code>@Bindable</code>:</p>
+      <div class="code"><pre data-file="ContentView.swift"><code>            Form {
++                BillInputs(model: model)
+                Section("Each person pays") {
+                    Text(model.perPerson, format: .currency(code: "USD"))
+                        .font(.largeTitle.bold())
++                        .contentTransition(.numericText())
++                        .animation(.snappy, value: model.perPerson)
+                }
+            }
+
+// Below ContentView, add:
+
++struct BillInputs: View {
++    @Bindable var model: TipModel
++
++    var body: some View {
++        Section("Bill") {
++            TextField("Amount", text: $model.billText)
++                #if os(iOS)
++                .keyboardType(.decimalPad)
++                #endif
++            Picker("Tip", selection: $model.tipPercent) {
++                ForEach([10, 15, 20, 25], id: \.self) { Text("\($0)%") }
++            }
++            .pickerStyle(.segmented)
++            Stepper("\(model.people) people", value: $model.people, in: 1...20)
++        }
++    }
++}</code></pre></div>
+      <p class="see">Run on your iPhone: a number keypad appears, and the total rolls as you type.</p></li>
+  </ol>
+
+  <div class="cp"><b>Coming from C and Python</b>
+    <p><code>Double("abc")</code> returns <code>Double?</code>, an <b>optional</b>: a value or <code>nil</code>. It's <code>NULL</code> or <code>None</code>, but the compiler forces you to handle it. <code>?? 0</code> means "or 0".</p>
+    <p>Other ways: <code>if let bill { … }</code>, <code>guard let bill else { return }</code>. Avoid <code>!</code>: it crashes on nil.</p>
+  </div>
+  <details class="why"><summary>Why $ and @Bindable?</summary><p><code>$model.billText</code> is a <b>binding</b>: a two-way link, like passing a pointer in C. The text field reads and writes the model through it. <code>@Bindable</code> lets a child view make bindings into an <code>@Observable</code> model it was given.</p></details>
+  <details class="why"><summary>Why @State for a class?</summary><p>The view that creates a model owns it with <code>@State</code>. In Xcode 27, <code>@State</code> is a macro that creates the class only once for the view's lifetime. Don't also assign a <code>@State</code> property in <code>init</code> when it has a default value: Xcode 27 reports that as an error.</p></details>
+
+  <div class="act brk"><h3>Break it</h3><p>Remove the <code>$</code> from <code>text: $model.billText</code>.</p><div class="err">Cannot convert value of type 'String' to expected argument type 'Binding&lt;String&gt;'</div><p>Whenever you see <code>Binding&lt;…&gt;</code> in an error, you probably forgot a <code>$</code>.</p></div>
+  <div class="act chg"><h3>Change it</h3><p>Use your own currency code, such as <code>"EUR"</code> or <code>"GBP"</code>, and add a 0% tip option.</p></div>
+  <div class="act chl"><h3>Challenges</h3><ol>
+    <li>Show the total bill with tip in a second row. Add a computed property to the model. <span class="lvl">easy</span></li>
+    <li>Round each person's share up to a whole number with <code>perPerson.rounded(.up)</code> behind a <code>Toggle</code>. <span class="lvl">easy</span></li>
+    <li>Replace <code>billText</code> with <code>var bill = 0.0</code> and <code>TextField("Amount", value: $model.bill, format: .currency(code: "USD"))</code>. What changes for the user? <span class="lvl">harder</span></li>
+  </ol></div>
+  <div class="quiz" data-q="tips"></div>
+</div></section>
+
+<!-- ================= 3 RECIPES ================= -->
+<section class="page" id="p-recipes"><div class="wrap">
+  <div class="prev">
+    <div class="mk">
+      <div class="tt">Recipes</div>
+      <div style="background:#e3e3e8;border-radius:8px;padding:4px 8px;font-size:11px;color:#888;margin-bottom:8px">Search</div>
+      <div class="grp">
+        <div class="r"><span class="ic" style="background:#ff9500"></span><i><b>Iced coffee</b><em>5 min</em></i></div>
+        <div class="r"><span class="ic" style="background:#ff9500"></span><i><b>Pasta</b><em>15 min</em></i></div>
+        <div class="r"><span class="ic" style="background:#ff9500"></span><i><b>Pancakes</b><em>20 min</em></i></div>
+        <div class="r"><span class="ic" style="background:#ff9500"></span><i><b>Grilled fish</b><em>25 min</em></i></div>
+      </div>
+    </div>
+    <div>
+      <div class="num">Lesson 3 · 30 minutes</div>
+      <h1>Recipes list</h1>
+      <p>A searchable list that opens a detail screen. The pattern behind most apps.</p>
+      <ul class="chips"><li>struct, enum</li><li>Identifiable, Hashable</li><li>List</li><li>NavigationStack</li><li>Closures</li><li>Search</li></ul>
+    </div>
+  </div>
+
+  <h2>Build it</h2>
+  <ol class="st">
+    <li><p>New Multiplatform App project <code>Recipes</code>. Add <code>Recipe.swift</code>:</p>
+      <div class="code"><pre data-file="Recipe.swift"><code>import Foundation
+
+enum Difficulty: String {
+    case easy, medium, hard
+}
+
+struct Recipe: Identifiable, Hashable {
+    let id = UUID()
+    var name: String
+    var minutes: Int
+    var symbol: String
+    var difficulty: Difficulty
+}
+
+extension Recipe {
+    static let samples = [
+        Recipe(name: "Pancakes", minutes: 20, symbol: "birthday.cake", difficulty: .easy),
+        Recipe(name: "Carrot soup", minutes: 35, symbol: "carrot", difficulty: .medium),
+        Recipe(name: "Grilled fish", minutes: 25, symbol: "fish", difficulty: .medium),
+        Recipe(name: "Pasta", minutes: 15, symbol: "fork.knife", difficulty: .easy),
+        Recipe(name: "Iced coffee", minutes: 5, symbol: "cup.and.saucer", difficulty: .easy)
+    ]
+}</code></pre></div></li>
+    <li><p>Add <code>RecipeRow.swift</code>, one row of the list:</p>
+      <div class="code"><pre data-file="RecipeRow.swift"><code>import SwiftUI
+
+struct RecipeRow: View {
+    let recipe: Recipe
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: recipe.symbol)
+                .foregroundStyle(.white)
+                .frame(width: 40, height: 40)
+                .background(.orange.gradient, in: .rect(cornerRadius: 10))
+            VStack(alignment: .leading) {
+                Text(recipe.name).font(.headline)
+                Text("\(recipe.minutes) min")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+}</code></pre></div></li>
+    <li><p>Replace <code>ContentView</code> with the list:</p>
+      <div class="code"><pre data-file="ContentView.swift"><code>import SwiftUI
+
+struct ContentView: View {
+    private var recipes: [Recipe] {
+        Recipe.samples.sorted { $0.minutes &lt; $1.minutes }
+    }
+
+    var body: some View {
+        NavigationStack {
+            List(recipes) { recipe in
+                RecipeRow(recipe: recipe)
+            }
+            .navigationTitle("Recipes")
+        }
+    }
+}
+
+#Preview {
+    ContentView()
+}</code></pre></div>
+      <p class="see">Five recipes, quickest first.</p></li>
+    <li><p>Make rows open a detail screen. Add a new file <code>RecipeDetail.swift</code> too:</p>
+      <div class="code"><pre data-file="ContentView.swift"><code>            List(recipes) { recipe in
++                NavigationLink(value: recipe) {
+                    RecipeRow(recipe: recipe)
++                }
+            }
+            .navigationTitle("Recipes")
++            .navigationDestination(for: Recipe.self) { recipe in
++                RecipeDetail(recipe: recipe)
++            }</code></pre></div>
+      <div class="code"><pre data-file="RecipeDetail.swift"><code>import SwiftUI
+
+struct RecipeDetail: View {
+    let recipe: Recipe
+
+    var body: some View {
+        VStack(spacing: 16) {
+            Image(systemName: recipe.symbol)
+                .font(.system(size: 80))
+                .foregroundStyle(.orange)
+            Text(recipe.name)
+                .font(.largeTitle.bold())
+            Text("\(recipe.minutes) min · \(recipe.difficulty.rawValue.capitalized)")
+                .foregroundStyle(.secondary)
+        }
+        .padding()
+    }
+}</code></pre></div>
+      <p class="see">Tap a recipe, see its detail, swipe back.</p></li>
+    <li><p>Add search and an empty state:</p>
+      <div class="code"><pre data-file="ContentView.swift"><code>struct ContentView: View {
++    @State private var search = ""
+
+    private var recipes: [Recipe] {
++        let sorted = Recipe.samples.sorted { $0.minutes &lt; $1.minutes }
++        if search.isEmpty { return sorted }
++        return sorted.filter { $0.name.localizedStandardContains(search) }
+    }
+
+    var body: some View {
+        NavigationStack {
+            List(recipes) { recipe in
+                // unchanged
+            }
+            .navigationTitle("Recipes")
+            .navigationDestination(for: Recipe.self) { recipe in
+                RecipeDetail(recipe: recipe)
+            }
++            .searchable(text: $search)
++            .overlay {
++                if recipes.isEmpty {
++                    ContentUnavailableView.search(text: search)
++                }
++            }
+        }
+    }
+}</code></pre></div>
+      <p class="see">Type "pa": Pasta and Pancakes. Type "zzz": a "No results" screen.</p></li>
+  </ol>
+
+  <div class="cp"><b>Coming from C and Python</b>
+    <p>A <code>struct</code> is copied when assigned (like a C struct). A <code>class</code> is shared (like a Python object). Prefer <code>struct</code>.</p>
+    <p><code>{ $0.minutes &lt; $1.minutes }</code> is a closure, Python's <code>lambda a, b: …</code>. <code>filter</code>, <code>map</code> and <code>sorted</code> replace list comprehensions.</p>
+  </div>
+  <details class="why"><summary>Why Identifiable and Hashable?</summary><p>These are <b>protocols</b>, like interfaces. <code>List</code> needs <code>Identifiable</code> (an <code>id</code>) to track rows when data changes. <code>NavigationLink(value:)</code> needs <code>Hashable</code> to tell screens apart. The compiler writes the Hashable code for you.</p></details>
+
+  <div class="act brk"><h3>Break it</h3><p>Remove <code>, Hashable</code> from the <code>Recipe</code> declaration.</p><div class="err">… requires that 'Recipe' conform to 'Hashable'</div><p>The error appears where navigation needs it, not where the struct is. Follow the error to the line, then put it back.</p></div>
+  <div class="act chg"><h3>Change it</h3><p>Replace the samples with five things you actually cook. Find matching symbols with <kbd>⇧⌘L</kbd>.</p></div>
+  <div class="act chl"><h3>Challenges</h3><ol>
+    <li>Give each difficulty a colour: <code>extension Difficulty { var color: Color { switch self { … } } }</code>, and use it in the row. <span class="lvl">easy</span></li>
+    <li>Add a toolbar <code>Picker</code> to sort by time or by name. <span class="lvl">easy</span></li>
+    <li>Add favourites: <code>@State private var favorites: Set&lt;UUID&gt; = []</code> in ContentView, a heart button in the detail that toggles it (pass a <code>Binding</code>), and a heart in favourite rows. <span class="lvl">harder</span></li>
+  </ol></div>
+  <div class="quiz" data-q="recipes"></div>
+</div></section>
+
+<!-- ================= 4 HABITS DATA ================= -->
+<section class="page" id="p-habits-data"><div class="wrap">
+  <div class="prev">
+    <div class="mk">
+      <div class="tt">Habits</div>
+      <div class="grp">
+        <div class="r"><i><b>Drink water</b><em>3 day streak</em></i><span style="color:#0a62d0">Done</span></div>
+        <div class="r"><i><b>Read 20 pages</b><em>1 day streak</em></i><span style="color:#0a62d0">Done</span></div>
+        <div class="r"><i><b>Go for a run</b><em>0 day streak</em></i><span style="color:#0a62d0">Mark</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="num">Lesson 4 · 30 minutes</div>
+      <h1>Habits, part 1: saving data</h1>
+      <p>A habit tracker that remembers everything after you close it. Plain on purpose: lesson 5 makes it beautiful.</p>
+      <ul class="chips"><li>SwiftData</li><li>@Model</li><li>@Query</li><li>Computed properties</li><li>Calendar</li><li>Alerts</li></ul>
+    </div>
+  </div>
+
+  <h2>Build it</h2>
+  <ol class="st">
+    <li><p>New Multiplatform App project <code>Habits</code>. Add <code>Habit.swift</code>. It already has the fields lessons 5 and 7 need:</p>
+      <div class="code"><pre data-file="Habit.swift"><code>import Foundation
+import SwiftData
+
+@Model
+final class Habit {
+    var name: String
+    var symbol: String
+    var colorName: String
+    var createdAt: Date
+    var completedDays: [Date]
+
+    init(name: String, symbol: String = "star.fill", colorName: String = "orange") {
+        self.name = name
+        self.symbol = symbol
+        self.colorName = colorName
+        self.createdAt = .now
+        self.completedDays = []
+    }
+
+    func isDone(on day: Date = .now) -> Bool {
+        completedDays.contains { Calendar.current.isDate($0, inSameDayAs: day) }
+    }
+
+    func toggle(on day: Date = .now) {
+        if isDone(on: day) {
+            completedDays.removeAll { Calendar.current.isDate($0, inSameDayAs: day) }
+        } else {
+            completedDays.append(Calendar.current.startOfDay(for: day))
+        }
+    }
+
+    /// Days in a row. If today isn't done yet, count up to yesterday.
+    var streak: Int {
+        let calendar = Calendar.current
+        var day = calendar.startOfDay(for: .now)
+        if !isDone(on: day) {
+            guard let yesterday = calendar.date(byAdding: .day, value: -1, to: day) else { return 0 }
+            day = yesterday
+        }
+        var count = 0
+        while isDone(on: day) {
+            count += 1
+            guard let previous = calendar.date(byAdding: .day, value: -1, to: day) else { break }
+            day = previous
+        }
+        return count
+    }
+}</code></pre></div></li>
+    <li><p>Open <code>HabitsApp.swift</code> and create the database:</p>
+      <div class="code"><pre data-file="HabitsApp.swift"><code>import SwiftUI
++import SwiftData
+
+@main
+struct HabitsApp: App {
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
++        .modelContainer(for: Habit.self)
+    }
+}</code></pre></div></li>
+    <li><p>Replace <code>ContentView</code>. <code>@Query</code> reads habits; <code>context</code> adds and deletes them:</p>
+      <div class="code"><pre data-file="ContentView.swift"><code>import SwiftUI
+import SwiftData
+
+struct ContentView: View {
+    @Environment(\.modelContext) private var context
+    @Query(sort: \Habit.createdAt) private var habits: [Habit]
+    @State private var showingAdd = false
+    @State private var newName = ""
+
+    var body: some View {
+        NavigationStack {
+            List {
+                ForEach(habits) { habit in
+                    HStack {
+                        VStack(alignment: .leading) {
+                            Text(habit.name)
+                            Text("\(habit.streak) day streak")
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Button(habit.isDone() ? "Done" : "Mark") {
+                            habit.toggle()
+                        }
+                    }
+                }
+                .onDelete { offsets in
+                    for index in offsets { context.delete(habits[index]) }
+                }
+            }
+            .navigationTitle("Habits")
+            .toolbar {
+                Button("Add habit", systemImage: "plus") { showingAdd = true }
+            }
+            .alert("New habit", isPresented: $showingAdd) {
+                TextField("Name", text: $newName)
+                Button("Add") {
+                    context.insert(Habit(name: newName))
+                    newName = ""
+                }
+                Button("Cancel", role: .cancel) { newName = "" }
+            }
+        }
+    }
+}
+
+#Preview {
+    ContentView()
+        .modelContainer(for: Habit.self, inMemory: true)
+}</code></pre></div>
+      <p class="see">Add three habits in the preview and mark some done.</p></li>
+    <li><p>Run on your iPhone. Add habits, mark one done, then quit the app completely and open it again.</p><p class="see">Your habits are still there. SwiftData saves automatically.</p></li>
+  </ol>
+
+  <div class="cp"><b>Coming from C and Python</b>
+    <p>SwiftData is like an ORM without SQL. <code>@Model</code> turns a class into a table, and <code>@Query</code> is a live <code>SELECT … ORDER BY</code>.</p>
+    <p>Memory is managed by reference counting (ARC): no <code>malloc</code> or <code>free</code>, and no garbage-collector pauses.</p>
+  </div>
+  <details class="why"><summary>Why a class here, not a struct?</summary><p>Saved objects must have one identity that many views share and edit, so <code>@Model</code> needs a <code>class</code>. <code>streak</code> is a computed property: it isn't saved, it's worked out from <code>completedDays</code> each time, so it can never be out of date.</p></details>
+  <details class="why"><summary>Why inMemory: true in the preview?</summary><p>Previews get a throwaway database, so test data never mixes with your real habits.</p></details>
+
+  <div class="act brk"><h3>Break it</h3><p>Change <code>final class Habit</code> to <code>struct Habit</code> and read the errors. <code>@Model</code> only works with classes. Change it back.</p></div>
+  <div class="act chg"><h3>Change it</h3><p>Delete the app from the simulator (long-press its icon) and run again: the data is gone. That's how you reset a database while learning.</p></div>
+  <div class="act chl"><h3>Challenges</h3><ol>
+    <li>Show how many habits are done today in the navigation title, such as "2/3 today". <span class="lvl">easy</span></li>
+    <li>Add <code>var note: String = ""</code> to the model. Run: old habits still load, because the new field has a default value. <span class="lvl">easy</span></li>
+    <li>Add a computed <code>bestStreak</code>: the longest run of days ever. Show it when the current streak is 0. <span class="lvl">harder</span></li>
+  </ol></div>
+  <div class="quiz" data-q="habits-data"></div>
+</div></section>
+
+<!-- ================= 5 HABITS DESIGN ================= -->
+<section class="page" id="p-habits-design"><div class="wrap">
+  <div class="prev">
+    <div class="mk">
+      <div class="tt">Habits</div>
+      <div class="grp"><div class="r" style="padding:8px">
+        <svg width="34" height="34" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="20" fill="none" stroke="#e5e5ea" stroke-width="7"/><circle cx="26" cy="26" r="20" fill="none" stroke="#f05138" stroke-width="7" stroke-linecap="round" stroke-dasharray="84 126" transform="rotate(-90 26 26)"/></svg>
+        <i><b>2 of 3 done today</b><em>1 to go</em></i></div></div>
+      <div class="grp">
+        <div class="r"><span class="ic" style="background:#0a84ff"></span><i><b>Drink water</b><em>12 day streak</em></i><span class="ck on" style="background:#0a84ff"></span></div>
+        <div class="r"><span class="ic" style="background:#34c759"></span><i><b>Read 20 pages</b><em>4 day streak</em></i><span class="ck on" style="background:#34c759"></span></div>
+        <div class="r"><span class="ic" style="background:#ff9500"></span><i><b>Go for a run</b><em>Start today</em></i><span class="ck"></span></div>
+      </div>
+    </div>
+    <div>
+      <div class="num">Lesson 5 · 30 minutes</div>
+      <h1>Habits, part 2: make it beautiful</h1>
+      <p>Same data, a real-app look: icons, colours, a progress ring, animations and haptics.</p>
+      <ul class="chips"><li>Text styles</li><li>Spacing</li><li>SF Symbols</li><li>Liquid Glass</li><li>Haptics</li><li>Accessibility</li></ul>
+    </div>
+  </div>
+
+  <h2>Build it</h2>
+  <ol class="st">
+    <li><p>Add <code>Habit+Style.swift</code> for colours and icons:</p>
+      <div class="code"><pre data-file="Habit+Style.swift"><code>import SwiftUI
+
+extension Habit {
+    static let colorNames = ["orange", "blue", "green", "pink", "purple", "teal"]
+    static let symbols = ["star.fill", "drop.fill", "book.fill", "figure.run",
+                          "bed.double.fill", "leaf.fill", "dumbbell.fill", "brain.head.profile"]
+
+    static func color(named name: String) -> Color {
+        switch name {
+        case "blue": .blue
+        case "green": .green
+        case "pink": .pink
+        case "purple": .purple
+        case "teal": .teal
+        default: .orange
+        }
+    }
+
+    var color: Color { Habit.color(named: colorName) }
+}</code></pre></div></li>
+    <li><p>Add <code>HabitRow.swift</code>:</p>
+      <div class="code"><pre data-file="HabitRow.swift"><code>import SwiftUI
+
+struct HabitRow: View {
+    let habit: Habit
+
+    var body: some View {
+        let done = habit.isDone()
+
+        HStack(spacing: 14) {
+            Image(systemName: habit.symbol)
+                .font(.title3)
+                .foregroundStyle(.white)
+                .frame(width: 44, height: 44)
+                .background(habit.color.gradient, in: .rect(cornerRadius: 12))
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(habit.name)
+                    .font(.headline)
+                Text(habit.streak == 0 ? "Start today" : "\(habit.streak) day streak")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .contentTransition(.numericText())
+            }
+
+            Spacer()
+
+            Button {
+                withAnimation(.snappy) { habit.toggle() }
+            } label: {
+                Image(systemName: done ? "checkmark.circle.fill" : "circle")
+                    .font(.title)
+                    .foregroundStyle(done ? habit.color : Color.secondary)
+                    .contentTransition(.symbolEffect(.replace))
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(done ? "Mark \(habit.name) as not done" : "Mark \(habit.name) as done")
+            .sensoryFeedback(.success, trigger: done)
+        }
+        .padding(.vertical, 2)
+    }
+}</code></pre></div></li>
+    <li><p>Add <code>TodayHeader.swift</code>, the progress ring:</p>
+      <div class="code"><pre data-file="TodayHeader.swift"><code>import SwiftUI
+
+struct TodayHeader: View {
+    let done: Int
+    let total: Int
+
+    private var progress: Double {
+        total == 0 ? 0 : Double(done) / Double(total)
+    }
+
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                Circle()
+                    .stroke(.quaternary, lineWidth: 8)
+                Circle()
+                    .trim(from: 0, to: progress)
+                    .stroke(.orange, style: StrokeStyle(lineWidth: 8, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                Text("\(done)/\(total)")
+                    .font(.subheadline.bold().monospacedDigit())
+            }
+            .frame(width: 64, height: 64)
+            .animation(.snappy, value: progress)
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text("\(done) of \(total) done today")
+                    .font(.headline)
+                Text(done == total ? "All done. Great work!" : "\(total - done) to go")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 6)
+        .accessibilityElement(children: .combine)
+    }
+}</code></pre></div></li>
+    <li><p>Add <code>AddHabitView.swift</code>, a sheet that replaces the alert:</p>
+      <div class="code"><pre data-file="AddHabitView.swift"><code>import SwiftUI
+import SwiftData
+
+struct AddHabitView: View {
+    @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var name = ""
+    @State private var symbol = Habit.symbols[0]
+    @State private var colorName = Habit.colorNames[0]
+
+    private var trimmed: String {
+        name.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                TextField("For example: Drink water", text: $name)
+
+                Section("Icon") {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 48))], spacing: 12) {
+                        ForEach(Habit.symbols, id: \.self) { item in
+                            Button {
+                                symbol = item
+                            } label: {
+                                Image(systemName: item)
+                                    .font(.title3)
+                                    .frame(width: 48, height: 48)
+                                    .foregroundStyle(symbol == item ? Color.white : Color.primary)
+                                    .background(symbol == item ? Habit.color(named: colorName) : Color.secondary.opacity(0.12),
+                                                in: .rect(cornerRadius: 12))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+
+                Section("Colour") {
+                    HStack(spacing: 8) {
+                        ForEach(Habit.colorNames, id: \.self) { item in
+                            Circle()
+                                .fill(Habit.color(named: item).gradient)
+                                .frame(width: 32, height: 32)
+                                .overlay {
+                                    if colorName == item {
+                                        Image(systemName: "checkmark").font(.caption.bold()).foregroundStyle(.white)
+                                    }
+                                }
+                                .frame(minWidth: 44, minHeight: 44)
+                                .contentShape(.circle)
+                                .onTapGesture { colorName = item }
+                                .accessibilityLabel(item)
+                        }
+                    }
+                }
+            }
+            .navigationTitle("New habit")
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Add") {
+                        context.insert(Habit(name: trimmed, symbol: symbol, colorName: colorName))
+                        dismiss()
+                    }
+                    .disabled(trimmed.isEmpty)
+                }
+            }
+        }
+        #if os(macOS)
+        .frame(minWidth: 380, minHeight: 460)
+        #endif
+    }
+}</code></pre></div></li>
+    <li><p>Update <code>ContentView</code> to use them:</p>
+      <div class="code"><pre data-file="ContentView.swift"><code>import SwiftUI
+import SwiftData
+
+struct ContentView: View {
+    @Environment(\.modelContext) private var context
+    @Query(sort: \Habit.createdAt) private var habits: [Habit]
+    @State private var showingAdd = false
+
++    private var doneToday: Int {
++        habits.filter { $0.isDone() }.count
++    }
+
+    var body: some View {
+        NavigationStack {
+            List {
++                Section {
++                    TodayHeader(done: doneToday, total: habits.count)
++                }
++                Section("Today") {
+                    ForEach(habits) { habit in
++                        HabitRow(habit: habit)
++                            .contextMenu {
++                                Button("Delete", systemImage: "trash", role: .destructive) {
++                                    context.delete(habit)
++                                }
++                            }
+                    }
+                    .onDelete { offsets in
+                        for index in offsets { context.delete(habits[index]) }
+                    }
++                }
+            }
++            .overlay {
++                if habits.isEmpty {
++                    ContentUnavailableView {
++                        Label("No habits yet", systemImage: "checkmark.circle")
++                    } description: {
++                        Text("Small things, every day.")
++                    } actions: {
++                        Button("Add a habit") { showingAdd = true }
++                            .buttonStyle(.glassProminent)
++                    }
++                }
++            }
+            .navigationTitle("Habits")
+            .toolbar {
+                Button("Add habit", systemImage: "plus") { showingAdd = true }
++                    .keyboardShortcut("n")
+            }
++            .sheet(isPresented: $showingAdd) {
++                AddHabitView()
++            }
+        }
+    }
+}
+
+#Preview {
+    ContentView()
+        .modelContainer(for: Habit.self, inMemory: true)
+}
+
++#Preview("Dark, largest text") {
++    ContentView()
++        .modelContainer(for: Habit.self, inMemory: true)
++        .preferredColorScheme(.dark)
++        .dynamicTypeSize(.accessibility3)
++}</code></pre></div>
+      <p class="see">Delete the old <code>.alert</code> and <code>newName</code>. Run on your iPhone: tick a habit and feel the haptic tap. The toolbar and buttons use Liquid Glass automatically.</p></li>
+  </ol>
+
+  <div class="cp"><b>Coming from CSS</b>
+    <p><code>.font(.headline)</code> is like a CSS class that follows the user's text size. <code>.secondary</code> is a colour that adapts to dark mode. Spacing comes from 4, 8, 12, 16 and 24.</p>
+  </div>
+  <details class="why"><summary>Why these design choices?</summary>
+    <p><b>Text styles</b> (<code>.headline</code>, <code>.subheadline</code>) grow with Dynamic Type; fixed sizes don't. <b>Hierarchy</b> comes from weight and <code>.secondary</code>, not many sizes. <b>Tap targets</b> are at least 44×44 points. <b>Empty states</b> stop a blank screen from looking broken.</p>
+    <p><b>Liquid Glass</b> is for controls that float over content: toolbars, tab bars and buttons get it for free. Keep content like list rows solid. In iOS 27 people can set how transparent glass is with a slider in Settings, and glass follows it automatically.</p>
+    <p>The haptic plays on iPhone only; on a Mac it does nothing.</p>
+  </details>
+
+  <div class="act brk"><h3>Break it</h3><p>In <code>HabitRow</code>, change <code>.font(.headline)</code> to <code>.font(.system(size: 17))</code>. Look at the "largest text" preview: the name stays small while everything else grows. Change it back.</p></div>
+  <div class="act chg"><h3>Change it</h3><p>Replace the colours and symbols with your own palette. Pick an accent colour in <code>Assets → AccentColor</code>.</p></div>
+  <div class="act chl"><h3>Challenges</h3><ol>
+    <li>Under the streak, show 7 small dots for the last 7 days, filled when done. <span class="lvl">easy</span></li>
+    <li>Make the ring green when everything is done. <span class="lvl">easy</span></li>
+    <li>When all habits are done, show a banner with <code>.transition(.move(edge: .top))</code> and an animated symbol: <code>.symbolEffect(.bounce, value: doneToday)</code>. <span class="lvl">harder</span></li>
+  </ol></div>
+  <div class="quiz" data-q="habits-design"></div>
+</div></section>
+
+<!-- ================= 6 WEATHER ================= -->
+<section class="page" id="p-weather"><div class="wrap">
+  <div class="prev">
+    <div class="mk" style="background:linear-gradient(#a8c8f0,#dceefa)">
+      <div class="tt">Weather</div>
+      <div style="background:rgba(255,255,255,.55);border-radius:14px;padding:10px;text-align:center;margin-bottom:8px">
+        <b style="font-size:12px">London</b>
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" style="display:block;margin:4px auto"><circle cx="20" cy="20" r="9" fill="#ffcc00"/><g stroke="#ffcc00" stroke-width="3" stroke-linecap="round"><path d="M20 3v4M20 33v4M3 20h4M33 20h4M8 8l3 3M29 29l3 3M8 32l3-3M29 11l3-3"/></g></svg>
+        <div style="font-size:30px;font-weight:200">21°</div><em style="font-style:normal;font-size:10px">12 km/h wind</em>
+      </div>
+      <div class="grp" style="background:rgba(255,255,255,.75)">
+        <div class="r"><i>Today</i><span>12° <b style="display:inline">21°</b></span></div>
+        <div class="r"><i>Tue</i><span>11° <b style="display:inline">19°</b></span></div>
+        <div class="r"><i>Wed</i><span>9° <b style="display:inline">16°</b></span></div>
+      </div>
+    </div>
+    <div>
+      <div class="num">Lesson 6 · 30 minutes</div>
+      <h1>Weather from the internet</h1>
+      <p>Fetch a real forecast, decode JSON, and handle loading and errors. Uses the free Open-Meteo service: no account, no key.</p>
+      <ul class="chips"><li>async/await</li><li>throws, try</li><li>Codable</li><li>Enums with values</li><li>.task</li><li>Mac sandbox</li></ul>
+    </div>
+  </div>
+
+  <h2>Build it</h2>
+  <ol class="st">
+    <li><p>New Multiplatform App project <code>Weather</code>. For the Mac: <b>Signing &amp; Capabilities → App Sandbox → Outgoing Connections (Client)</b>. Then open this in Safari to see the JSON:</p>
+      <div class="code"><pre data-file="URL" data-plain="1"><code>https://api.open-meteo.com/v1/forecast?latitude=51.51&amp;longitude=-0.13&amp;current=temperature_2m,weather_code,wind_speed_10m&amp;daily=temperature_2m_max,temperature_2m_min,weather_code&amp;timezone=auto</code></pre></div></li>
+    <li><p>Add <code>Forecast.swift</code>, structs that mirror the JSON:</p>
+      <div class="code"><pre data-file="Forecast.swift"><code>import Foundation
+
+struct Forecast: Decodable {
+    let current: Current
+    let daily: Daily
+
+    struct Current: Decodable {
+        let temperature: Double
+        let windSpeed: Double
+        let weatherCode: Int
+
+        enum CodingKeys: String, CodingKey {
+            case temperature = "temperature_2m"
+            case windSpeed = "wind_speed_10m"
+            case weatherCode = "weather_code"
+        }
+    }
+
+    struct Daily: Decodable {
+        let time: [String]
+        let maxTemps: [Double]
+        let minTemps: [Double]
+        let weatherCodes: [Int]
+
+        enum CodingKeys: String, CodingKey {
+            case time
+            case maxTemps = "temperature_2m_max"
+            case minTemps = "temperature_2m_min"
+            case weatherCodes = "weather_code"
+        }
+    }
+}
+
+struct City: Identifiable, Hashable {
+    let name: String
+    let latitude: Double
+    let longitude: Double
+    var id: String { name }
+
+    static let all = [
+        City(name: "London", latitude: 51.51, longitude: -0.13),
+        City(name: "New York", latitude: 40.71, longitude: -74.01),
+        City(name: "Tokyo", latitude: 35.68, longitude: 139.69),
+        City(name: "Sydney", latitude: -33.87, longitude: 151.21)
+    ]
+}
+
+enum WeatherCode {
+    static func symbol(for code: Int) -> String {
+        switch code {
+        case 0: "sun.max.fill"
+        case 1, 2: "cloud.sun.fill"
+        case 45, 48: "cloud.fog.fill"
+        case 51...67, 80...82: "cloud.rain.fill"
+        case 71...77, 85, 86: "cloud.snow.fill"
+        case 95...99: "cloud.bolt.rain.fill"
+        default: "cloud.fill"
+        }
+    }
+}</code></pre></div></li>
+    <li><p>Add <code>WeatherModel.swift</code>. It loads the forecast and remembers whether it's loading, loaded or failed:</p>
+      <div class="code"><pre data-file="WeatherModel.swift"><code>import Foundation
+import Observation
+
+@MainActor
+@Observable
+final class WeatherModel {
+    enum LoadState {
+        case loading
+        case loaded(Forecast)
+        case failed(String)
+    }
+
+    private(set) var state: LoadState = .loading
+
+    func load(_ city: City) async {
+        state = .loading
+        var components = URLComponents(string: "https://api.open-meteo.com/v1/forecast")!
+        components.queryItems = [
+            URLQueryItem(name: "latitude", value: String(city.latitude)),
+            URLQueryItem(name: "longitude", value: String(city.longitude)),
+            URLQueryItem(name: "current", value: "temperature_2m,weather_code,wind_speed_10m"),
+            URLQueryItem(name: "daily", value: "temperature_2m_max,temperature_2m_min,weather_code"),
+            URLQueryItem(name: "timezone", value: "auto")
+        ]
+
+        do {
+            guard let url = components.url else { throw URLError(.badURL) }
+            let (data, _) = try await URLSession.shared.data(from: url)
+            state = .loaded(try JSONDecoder().decode(Forecast.self, from: data))
+        } catch {
+            if Task.isCancelled { return }    // the user switched city: not an error
+            state = .failed(error.localizedDescription)
+        }
+    }
+}</code></pre></div></li>
+    <li><p>Replace <code>ContentView</code>. A <code>switch</code> on the state picks the screen:</p>
+      <div class="code"><pre data-file="ContentView.swift"><code>import SwiftUI
+
+struct ContentView: View {
+    @State private var model = WeatherModel()
+    @State private var city = City.all[0]
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 20) {
+                    Picker("City", selection: $city) {
+                        ForEach(City.all) { Text($0.name).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+
+                    switch model.state {
+                    case .loading:
+                        ProgressView().frame(height: 300)
+                    case .failed(let message):
+                        ContentUnavailableView {
+                            Label("Couldn't load the weather", systemImage: "wifi.exclamationmark")
+                        } description: {
+                            Text(message)
+                        } actions: {
+                            Button("Try again") { Task { await model.load(city) } }
+                                .buttonStyle(.glassProminent)
+                        }
+                    case .loaded(let forecast):
+                        CurrentCard(city: city, current: forecast.current)
+                        DailyCard(daily: forecast.daily)
+                    }
+                }
+                .padding()
+                .frame(maxWidth: 600)
+                .frame(maxWidth: .infinity)
+            }
+            .background(LinearGradient(colors: [.blue.opacity(0.35), .cyan.opacity(0.1)],
+                                       startPoint: .top, endPoint: .bottom).ignoresSafeArea())
+            .navigationTitle("Weather")
+            .task(id: city) { await model.load(city) }
+            .refreshable { await model.load(city) }
+        }
+    }
+}
+
+#Preview {
+    ContentView()
+}</code></pre></div></li>
+    <li><p>Add <code>Cards.swift</code> with the two cards:</p>
+      <div class="code"><pre data-file="Cards.swift"><code>import SwiftUI
+
+struct CurrentCard: View {
+    let city: City
+    let current: Forecast.Current
+
+    var body: some View {
+        VStack(spacing: 8) {
+            Text(city.name).font(.title2.weight(.semibold))
+            Image(systemName: WeatherCode.symbol(for: current.weatherCode))
+                .symbolRenderingMode(.multicolor)
+                .font(.system(size: 72))
+            Text("\(Int(current.temperature.rounded()))°")
+                .font(.system(size: 76, weight: .thin, design: .rounded))
+            Label("\(Int(current.windSpeed.rounded())) km/h", systemImage: "wind")
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(24)
+        .glassEffect(.regular, in: .rect(cornerRadius: 28))
+    }
+}
+
+struct DailyCard: View {
+    let daily: Forecast.Daily
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ForEach(daily.time.indices, id: \.self) { i in
+                HStack {
+                    Text(i == 0 ? "Today" : weekday(daily.time[i]))
+                        .frame(width: 64, alignment: .leading)
+                    Image(systemName: WeatherCode.symbol(for: daily.weatherCodes[i]))
+                        .symbolRenderingMode(.multicolor)
+                    Spacer()
+                    Text("\(Int(daily.minTemps[i].rounded()))°").foregroundStyle(.secondary)
+                    Text("\(Int(daily.maxTemps[i].rounded()))°").fontWeight(.semibold)
+                }
+                .monospacedDigit()
+                .padding(.vertical, 10)
+                if i &lt; daily.time.count - 1 { Divider() }
+            }
+        }
+        .padding(.horizontal, 20)
+        .background(.background.opacity(0.7), in: .rect(cornerRadius: 24))
+    }
+
+    private func weekday(_ isoDate: String) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd"
+        guard let date = formatter.date(from: isoDate) else { return isoDate }
+        return date.formatted(.dateTime.weekday(.abbreviated))
+    }
+}</code></pre></div>
+      <p class="see">Run it. Switch cities, and pull down to refresh on iPhone.</p></li>
+  </ol>
+
+  <div class="cp"><b>Coming from Python</b>
+    <p><code>async</code>/<code>await</code> works like asyncio: <code>await</code> pauses only this function, so the UI keeps running. <code>try</code> marks every call that can throw, so you can see where errors come from.</p>
+    <p><code>Decodable</code> is <code>json.loads</code> plus a dataclass in one go. <code>CodingKeys</code> maps <code>temperature_2m</code> to a nicer name.</p>
+  </div>
+  <details class="why"><summary>Why an enum for the state?</summary><p>Each case carries its own data: <code>.loaded(Forecast)</code> or <code>.failed(String)</code>. You can't show a forecast while loading by mistake, and <code>switch</code> must handle every case.</p></details>
+  <details class="why"><summary>Why @MainActor, and what's "isolated conformance"?</summary><p>All UI runs on the <b>main actor</b> (the main thread). <code>@MainActor</code> on the model keeps its state there, so Swift can prove there are no data races. Xcode app projects can also make the main actor the default (build setting "Default Actor Isolation").</p><p>If you ever decode on a background task and see <i>"Main actor-isolated conformance … to 'Decodable' cannot be used in nonisolated context"</i>, mark the struct <code>nonisolated struct Forecast: Decodable</code>.</p><p>Swift 6.4 also warns when a <code>Task { }</code> silently ignores an error. Handle it with <code>do</code>/<code>catch</code> inside the task.</p></details>
+  <details class="why"><summary>Why .task(id:)?</summary><p>It starts loading when the view appears, and whenever <code>city</code> changes it cancels the old request and starts a new one. That's why the model ignores cancellation errors.</p></details>
+
+  <div class="act brk"><h3>Break it</h3><ol>
+    <li>Change <code>"temperature_2m"</code> in <code>CodingKeys</code> to <code>"temp"</code>. Run: your error screen shows a decoding error. Change it back.</li>
+    <li>On the Mac target, untick <b>Outgoing Connections (Client)</b> and run on My Mac. Every request fails. Tick it again.</li>
+  </ol></div>
+  <div class="act chg"><h3>Change it</h3><p>Add your own city with its latitude and longitude.</p></div>
+  <div class="act chl"><h3>Challenges</h3><ol>
+    <li>Remember the chosen city between launches: store its name with <code>@AppStorage("city")</code>. <span class="lvl">easy</span></li>
+    <li>Show a text description ("Clear sky", "Rain") under the temperature with a second function in <code>WeatherCode</code>. <span class="lvl">easy</span></li>
+    <li>Add <code>hourly=temperature_2m</code> to the request and show the next 24 hours in a horizontal <code>ScrollView</code>. <span class="lvl">harder</span></li>
+  </ol></div>
+  <div class="quiz" data-q="weather"></div>
+</div></section>
+
+<!-- ================= 7 HABITS MAC ================= -->
+<section class="page" id="p-habits-mac"><div class="wrap">
+  <div class="prev">
+    <div class="mk mac">
+      <div style="background:#ebebef;padding:14px 6px 6px;font-size:9.5px">
+        <div style="display:flex;gap:3px;margin-bottom:8px"><i style="width:6px;height:6px;border-radius:50%;background:#ff5f57"></i><i style="width:6px;height:6px;border-radius:50%;background:#febc2e"></i><i style="width:6px;height:6px;border-radius:50%;background:#28c840"></i></div>
+        <div style="background:#d7e6fb;border-radius:4px;padding:3px 4px;margin-bottom:3px">Drink water</div>
+        <div style="padding:3px 4px">Read 20 pages</div>
+        <div style="padding:3px 4px">Go for a run</div>
+      </div>
+      <div style="background:#fff;padding:16px 8px;font-size:9.5px">
+        <div style="width:26px;height:26px;border-radius:7px;background:#0a84ff;margin-bottom:5px"></div>
+        <b style="font-size:12px">Drink water</b><div style="color:#888">12 day streak</div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px">
+          <i style="aspect-ratio:1;border-radius:50%;background:#0a84ff"></i><i style="aspect-ratio:1;border-radius:50%;background:#0a84ff"></i><i style="aspect-ratio:1;border-radius:50%;background:#e5e5ea"></i><i style="aspect-ratio:1;border-radius:50%;background:#0a84ff"></i><i style="aspect-ratio:1;border-radius:50%;background:#0a84ff"></i><i style="aspect-ratio:1;border-radius:50%;background:#0a84ff"></i><i style="aspect-ratio:1;border-radius:50%;background:#0a84ff"></i>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="num">Lesson 7 · 30 minutes</div>
+      <h1>Habits on Mac and iPhone</h1>
+      <p>Turn the habit tracker into a sidebar app on Mac that still feels right on iPhone, with a detail screen and a Settings window.</p>
+      <ul class="chips"><li>NavigationSplitView</li><li>ViewThatFits</li><li>Settings scene</li><li>@AppStorage</li><li>#if os()</li></ul>
+    </div>
+  </div>
+
+  <h2>Build it</h2>
+  <ol class="st">
+    <li><p>Open your Habits project. Add <code>HabitDetail.swift</code>:</p>
+      <div class="code"><pre data-file="HabitDetail.swift"><code>import SwiftUI
+
+struct HabitDetail: View {
+    let habit: Habit
+
+    private var lastTwoWeeks: [Date] {
+        let today = Calendar.current.startOfDay(for: .now)
+        return (0..&lt;14).reversed().compactMap {
+            Calendar.current.date(byAdding: .day, value: -$0, to: today)
+        }
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+                ViewThatFits {
+                    HStack(spacing: 16) { icon; titles }
+                    VStack(alignment: .leading, spacing: 12) { icon; titles }
+                }
+                Text("Last 14 days").font(.headline)
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 7), spacing: 12) {
+                    ForEach(lastTwoWeeks, id: \.self) { day in
+                        VStack(spacing: 4) {
+                            Circle()
+                                .fill(habit.isDone(on: day) ? AnyShapeStyle(habit.color) : AnyShapeStyle(.quaternary))
+                                .frame(width: 28, height: 28)
+                            Text(day, format: .dateTime.weekday(.narrow))
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
+            .padding(24)
+            .frame(maxWidth: 560, alignment: .leading)
+        }
+        .navigationTitle(habit.name)
+    }
+
+    private var icon: some View {
+        Image(systemName: habit.symbol)
+            .font(.largeTitle)
+            .foregroundStyle(.white)
+            .frame(width: 72, height: 72)
+            .background(habit.color.gradient, in: .rect(cornerRadius: 18))
+    }
+
+    private var titles: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(habit.name).font(.title.bold())
+            Text("\(habit.streak) day streak").foregroundStyle(.secondary)
+        }
+    }
+}</code></pre></div></li>
+    <li><p>In <code>ContentView</code>, swap <code>NavigationStack</code> for <code>NavigationSplitView</code> and track the selected habit. Unchanged parts are shortened:</p>
+      <div class="code"><pre data-file="ContentView.swift"><code>struct ContentView: View {
+    @Environment(\.modelContext) private var context
+    @Query(sort: \Habit.createdAt) private var habits: [Habit]
+    @State private var showingAdd = false
++    @State private var selection: Habit?
++    @AppStorage("sortByName") private var sortByName = false
+
+    private var doneToday: Int { habits.filter { $0.isDone() }.count }
+
++    private var sortedHabits: [Habit] {
++        sortByName ? habits.sorted { $0.name.localizedCompare($1.name) == .orderedAscending } : habits
++    }
+
+    var body: some View {
++        NavigationSplitView {
++            List(selection: $selection) {
+                Section {
+                    TodayHeader(done: doneToday, total: habits.count)
+                }
+                Section("Today") {
++                    ForEach(sortedHabits) { habit in
+                        HabitRow(habit: habit)
++                            .tag(habit)
+                            .contextMenu {
+                                Button("Delete", systemImage: "trash", role: .destructive) {
++                                    delete(habit)
+                                }
+                            }
+                    }
+                }
+            }
+            .overlay { /* unchanged */ }
+            .navigationTitle("Habits")
+            .toolbar { /* unchanged */ }
++        } detail: {
++            if let selection {
++                HabitDetail(habit: selection)
++            } else {
++                ContentUnavailableView("Pick a habit", systemImage: "sidebar.left")
++            }
++        }
+        .sheet(isPresented: $showingAdd) {
+            AddHabitView()
+        }
+    }
+
++    private func delete(_ habit: Habit) {
++        if selection == habit { selection = nil }    // never show a deleted habit
++        context.delete(habit)
++    }
+}</code></pre></div>
+      <p class="see">Remove the old <code>.onDelete</code>; the context menu replaces it. On iPhone, tapping a row now pushes the detail.</p></li>
+    <li><p>Add a Mac window size and a Settings window in <code>HabitsApp.swift</code>:</p>
+      <div class="code"><pre data-file="HabitsApp.swift"><code>@main
+struct HabitsApp: App {
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
+        .modelContainer(for: Habit.self)
++        #if os(macOS)
++        .defaultSize(width: 900, height: 600)
++        #endif
+
++        #if os(macOS)
++        Settings {
++            Form {
++                SortToggle()
++            }
++            .padding(20)
++            .frame(width: 320)
++        }
++        #endif
+    }
+}
+
++struct SortToggle: View {
++    @AppStorage("sortByName") private var sortByName = false
++
++    var body: some View {
++        Toggle("Sort habits by name", isOn: $sortByName)
++    }
++}</code></pre></div>
+      <p class="see">Run on My Mac: a sidebar and a detail pane. <b>Habits → Settings…</b> (<kbd>⌘,</kbd>) opens the toggle. <kbd>⌘N</kbd> adds a habit. Right-click deletes.</p></li>
+    <li><p>Test sizes: resize the Mac window, and use the canvas's resizable mode or Device Hub's resize mode for the iPhone simulator.</p></li>
+  </ol>
+
+  <details class="why"><summary>Why NavigationSplitView?</summary><p>On Mac and iPad it shows columns. On iPhone it collapses into a normal push stack automatically. One view, both platforms.</p></details>
+  <details class="why"><summary>Why ViewThatFits instead of checking the device?</summary><p>It tries each layout in order and uses the first that fits the space. It works the same in a narrow Mac window, on iPad and on iPhone, without guessing the device. Use <code>#if os()</code> only for small platform-only bits, like <code>Settings</code>.</p></details>
+
+  <div class="act brk"><h3>Break it</h3><p>Delete the <code>#if os(macOS)</code> and <code>#endif</code> around <code>Settings</code>, then build for an iPhone simulator. <code>Settings</code> exists only on macOS. Put them back.</p></div>
+  <div class="act chg"><h3>Change it</h3><p>Show the last 30 days in the detail, and pick the Mac window size you like.</p></div>
+  <div class="act chl"><h3>Challenges</h3><ol>
+    <li>Add the sort toggle on iPhone too: a toolbar <code>Menu</code> containing <code>SortToggle()</code>, only <code>#if os(iOS)</code>. <span class="lvl">easy</span></li>
+    <li>Add a "Mark done" button to the detail screen with <code>.keyboardShortcut(.return, modifiers: .command)</code>. <span class="lvl">easy</span></li>
+    <li>Add a "Habits" menu to the Mac menu bar with <code>.commands { CommandMenu("Habits") { … } }</code>. Hint: the menu needs a way to reach your views; try a small <code>@Observable</code> model passed with <code>.environment()</code>. <span class="lvl">harder</span></li>
+  </ol></div>
+  <div class="quiz" data-q="habits-mac"></div>
+</div></section>
+
+<!-- ================= 8 REVIEW ================= -->
+<section class="page" id="p-review"><div class="wrap">
+  <div class="prev">
+    <div class="mk" style="background:#1d1f24;color:#e6e6e6;font:10px/1.6 var(--mono);padding-top:30px">
+      <div><span style="color:#fc5fa3">let</span> model = Notes()</div>
+      <div style="background:rgba(255,95,87,.25);border-left:2px solid #ff5f57;padding-left:4px">model.notes.first<b style="color:#ff5f57">!</b></div>
+      <div>NavigationStack {</div>
+      <div style="padding-left:10px">List(model.notes) …</div>
+      <div style="background:rgba(255,95,87,.25);border-left:2px solid #ff5f57;padding-left:4px">.glassBackground()</div>
+      <div>}</div>
+      <div style="margin-top:14px;font:11px var(--sans);color:#4cc777">3 issues found</div>
+    </div>
+    <div>
+      <div class="num">Lesson 8 · 40 minutes</div>
+      <h1>Review code with an agent</h1>
+      <p>Debug faster, set up Claude in Xcode 27, and learn to catch what AI-written code gets wrong.</p>
+      <ul class="chips"><li>Debugging</li><li>Claude Agent</li><li>Plan, then build</li><li>Code review</li><li>Design review</li></ul>
+    </div>
+  </div>
+
+  <h2>Debug faster</h2>
+  <ol class="st">
+    <li><p>Add <code>print(habit.name)</code> inside a button action. Run and press it.</p><p class="see">The text appears in the debug console at the bottom of Xcode.</p></li>
+    <li><p>Click a line number to set a <b>breakpoint</b>. Run: the app pauses there. Hover over variables to see their values.</p></li>
+    <li><p>Layout looks wrong? Add <code>.border(.red)</code> to a view to see its real size, like outlining elements in a browser.</p></li>
+    <li><p>Many errors? Fix the <b>first</b> one. The rest are often caused by it.</p></li>
+  </ol>
+
+  <h2>Set up Claude in Xcode</h2>
+  <ol class="st">
+    <li><p><b>Xcode → Settings → Intelligence</b>. Under Agents, get <b>Claude Agent</b> and sign in. The assistant opens in the editor area.</p></li>
+    <li><p>Commit your project with Git first, so you can undo anything the agent changes.</p></li>
+    <li><p>Ask for a <b>plan</b> before code: "Plan how to add a weekly summary screen to Habits. Don't write code yet." Save the plan as <code>PLAN.md</code> and edit it.</p></li>
+    <li><p>Then: "Implement step 1 of PLAN.md." Read what it changed, run the app, and only then go to step 2.</p></li>
+  </ol>
+  <div class="note"><b>The one rule</b><p>Build each feature once yourself before asking an agent to do it. You can only review code you could have written.</p></div>
+
+  <h2>Spot the bugs</h2>
+  <p>An AI wrote this. It looks fine. Find 6 problems before opening the answer.</p>
+  <div class="code"><pre data-file="NotesView.swift (AI-written)"><code>import SwiftUI
+
+class NotesModel: ObservableObject {
+    @Published var notes: [String] = []
+}
+
+struct NotesView: View {
+    let model = NotesModel()
+    @State private var count = 0
+
+    var body: some View {
+        NavigationView {
+            List(model.notes, id: \.self) { note in
+                Text(note)
+                    .foregroundColor(.gray)
+            }
+            .toolbar {
+                Button {
+                    model.notes.append("Note \(count)")
+                    count += 1
+                } label: {
+                    Image(systemName: "plus")
+                }
+            }
+            .navigationTitle("Notes (\(count))")
+            .glassBackground()
+        }
+    }
+
+    var firstNote: String {
+        model.notes.first!
+    }
+}</code></pre></div>
+  <details class="why"><summary>Show the answer</summary>
+    <ol>
+      <li><code>let model = NotesModel()</code>: recreated on every redraw, and the view doesn't watch it. Use <code>@Observable</code> and <code>@State private var model</code>.</li>
+      <li><code>count</code> duplicates <code>model.notes.count</code>: two sources of truth that will drift apart.</li>
+      <li><code>NavigationView</code> is deprecated. Use <code>NavigationStack</code>.</li>
+      <li><code>.foregroundColor(.gray)</code> is deprecated and ignores dark-mode styling. Use <code>.foregroundStyle(.secondary)</code>.</li>
+      <li>The icon-only button has no label for VoiceOver. Use <code>Button("Add note", systemImage: "plus")</code>.</li>
+      <li><code>.glassBackground()</code> doesn't exist. AI tools invent APIs: if <kbd>⌥</kbd>-click shows no documentation, be suspicious.</li>
+      <li>Bonus: <code>.first!</code> crashes when the list is empty. Use <code>?? "No notes yet"</code>.</li>
+    </ol>
+    <div class="code"><pre data-file="NotesView.swift (fixed)"><code>import SwiftUI
+
+@Observable
+class NotesModel {
+    var notes: [String] = []
+}
+
+struct NotesView: View {
+    @State private var model = NotesModel()
+
+    var body: some View {
+        NavigationStack {
+            List(model.notes, id: \.self) { note in
+                Text(note)
+                    .foregroundStyle(.secondary)
+            }
+            .toolbar {
+                Button("Add note", systemImage: "plus") {
+                    model.notes.append("Note \(model.notes.count + 1)")
+                }
+            }
+            .navigationTitle("Notes (\(model.notes.count))")
+        }
+    }
+
+    var firstNote: String {
+        model.notes.first ?? "No notes yet"
+    }
+}</code></pre></div>
+  </details>
+
+  <h2>Prompts that get good reviews</h2>
+  <div class="code"><pre data-file="Code review prompt" data-plain="1"><code>I'm learning SwiftUI (I know C, Python, HTML, CSS). Review this code
+like a senior iOS developer for Xcode 27:
+1. Real problems first: crashes, wrong state ownership, bugs.
+2. Then outdated or deprecated APIs and naming.
+3. For each: the line, why it's a problem, the smallest fix.
+Don't rewrite the whole file.
+
+[paste code]</code></pre></div>
+  <div class="code"><pre data-file="Design review prompt" data-plain="1"><code>Review this SwiftUI screen against Apple's Human Interface Guidelines:
+dark mode, Dynamic Type, spacing, hierarchy, one accent colour,
+empty/loading/error states, 44pt tap targets, and Liquid Glass used
+only for controls. Give the 5 most valuable changes with code.
+
+[paste code, attach a screenshot]</code></pre></div>
+
+  <div class="act brk"><h3>Break it</h3><p>Ask the agent for something vague: "make it better". Compare the result with what you get from the design review prompt above.</p></div>
+  <div class="act chg"><h3>Change it</h3><p>Run the code review prompt on your Habits project. Apply the changes you agree with, one at a time, running the app after each.</p></div>
+  <div class="act chl"><h3>Challenges</h3><ol>
+    <li>Open <b>Xcode → Open Developer Tool → Accessibility Inspector</b> and run an audit on your Habits app. Fix one issue. <span class="lvl">easy</span></li>
+    <li>Use the canvas variants to check Habits in dark mode and at the largest text size. <span class="lvl">easy</span></li>
+    <li>Plan and build a weekly summary screen with the agent, using <code>PLAN.md</code>. Review every change before keeping it. <span class="lvl">harder</span></li>
+  </ol></div>
+  <div class="quiz" data-q="review"></div>
+</div></section>
+
+<!-- ================= CAPSTONE ================= -->
+<section class="page" id="p-capstone"><div class="wrap">
+  <div class="prev">
+    <div class="mk"><div class="ctr"><svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true"><path d="M35 6l8.8 18 19.7 2.9-14.3 13.9 3.4 19.7L35 51.2 17.4 60.5l3.4-19.7L6.5 26.9 26.2 24z" fill="#f05138"/></svg><b style="font-size:16px">Your app</b></div></div>
+    <div>
+      <div class="num">Final project · your own pace</div>
+      <h1>Build your own app</h1>
+      <p>Pick something small you'd use every day. Finishing one small app teaches more than starting a big one.</p>
+      <ul class="chips"><li>Everything so far</li></ul>
+    </div>
+  </div>
+  <h2>Your app must have</h2>
+  <ul class="check">
+    <li>Saved data (SwiftData) or data from the internet</li>
+    <li>A list with a detail screen, in a <code>NavigationSplitView</code> or tabs</li>
+    <li>An empty state, and loading and error states if it uses the network</li>
+    <li>One animation you're proud of</li>
+    <li>It runs on your iPhone and on your Mac</li>
+  </ul>
+  <h2>Then</h2>
+  <ol class="st">
+    <li><p>Review it yourself with the <a href="#checklists">checklists</a>.</p></li>
+    <li><p>Run the code and design review prompts from lesson 8. Apply what you agree with; write down why you skipped the rest.</p></li>
+    <li><p>Use it on your iPhone for a week. Fix what annoys you.</p></li>
+  </ol>
+  <h2>Ideas</h2>
+  <p>Workout log · reading list · expense splitter · flashcards · plant watering reminders · event countdowns · a packing list.</p>
+  <h2>Keep learning</h2>
+  <ul>
+    <li><a href="https://developer.apple.com/tutorials/develop-in-swift">Develop in Swift</a>: Apple's current official tutorials, including agentic coding in Xcode 27.</li>
+    <li><a href="https://developer.apple.com/design/human-interface-guidelines">Human Interface Guidelines</a>: read the page for a component before you build it.</li>
+    <li><a href="https://docs.swift.org/swift-book/">The Swift Programming Language</a>: the official book, for when you want the full rules.</li>
+  </ul>
+</div></section>
+
+<!-- ================= SWIFT SHEET ================= -->
+<section class="page" id="p-swift-sheet"><div class="wrap">
+  <div class="prev" style="grid-template-columns:minmax(0,1fr)">
+    <div><div class="num">Reference · read on your iPhone</div><h1>Swift for C and Python programmers</h1><p>Everything from the lessons on one page. Swift 6.4, the version in Xcode 27.</p></div>
+  </div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Swift</th><th>C</th><th>Python</th></tr></thead>
+    <tbody>
+      <tr><td><code>let x = 5</code> / <code>var y = 5</code></td><td><code>const int</code> / <code>int</code></td><td><code>x = 5</code></td></tr>
+      <tr><td><code>"Hi \(name)"</code></td><td><code>printf("Hi %s", …)</code></td><td><code>f"Hi {name}"</code></td></tr>
+      <tr><td><code>[1, 2, 3]</code>, <code>["a": 1]</code></td><td>arrays, no dict</td><td>list, dict</td></tr>
+      <tr><td><code>for i in 0..&lt;5</code></td><td><code>for (i=0;i&lt;5;i++)</code></td><td><code>for i in range(5)</code></td></tr>
+      <tr><td><code>String?</code>, <code>nil</code></td><td><code>NULL</code>, unchecked</td><td><code>None</code>, unchecked</td></tr>
+      <tr><td><code>if let x { }</code>, <code>x ?? 0</code></td><td><code>if (p != NULL)</code></td><td><code>x if x is not None else 0</code></td></tr>
+      <tr><td><code>func add(_ a: Int, to b: Int) -> Int</code></td><td><code>int add(int a, int b)</code></td><td><code>def add(a, b):</code></td></tr>
+      <tr><td><code>{ $0 * 2 }</code></td><td>function pointer</td><td><code>lambda x: x * 2</code></td></tr>
+      <tr><td><code>nums.map { $0 * 2 }</code></td><td>a loop</td><td><code>[x * 2 for x in nums]</code></td></tr>
+      <tr><td><code>struct</code> (copied)</td><td><code>struct</code></td><td>a dataclass that copies</td></tr>
+      <tr><td><code>class</code> (shared, ARC)</td><td>pointer to a malloc'd struct</td><td>class</td></tr>
+      <tr><td><code>enum E { case a(Int) }</code></td><td>tagged union</td><td>Enum, less powerful</td></tr>
+      <tr><td><code>protocol</code></td><td>no equivalent</td><td>ABC, Protocol</td></tr>
+      <tr><td><code>throws</code>, <code>try</code>, <code>do/catch</code></td><td>error codes</td><td><code>raise</code>, <code>try/except</code></td></tr>
+      <tr><td><code>async</code>/<code>await</code></td><td>threads</td><td>asyncio</td></tr>
+    </tbody>
+  </table></div>
+  <h2>Gotchas</h2>
+  <ul>
+    <li>No implicit conversions: <code>Double(intValue)</code>. <code>Int(9.99)</code> is 9.</li>
+    <li>Integer overflow <b>stops the program</b> instead of wrapping. Use <code>&amp;+</code> to wrap. <code>Int</code> is 64-bit on iPhone and Mac.</li>
+    <li>Strings are Unicode: <code>"👋🏽".count</code> is 1, and <code>s[3]</code> doesn't compile.</li>
+    <li><code>switch</code> has no fall-through and must cover every case. <code>if</code> and <code>switch</code> can return values: <code>let g = if s > 90 { "A" } else { "B" }</code>.</li>
+    <li>Every <code>!</code> is a possible crash.</li>
+  </ul>
+  <h2>SwiftUI state in one table</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Situation</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td>A value this view owns</td><td><code>@State private var</code></td></tr>
+      <tr><td>A child changes the parent's value</td><td><code>@Binding var</code>, pass <code>$value</code></td></tr>
+      <tr><td>Shared data with logic</td><td><code>@Observable class</code>, owned with <code>@State</code></td></tr>
+      <tr><td>A child edits an observable model</td><td><code>@Bindable var</code></td></tr>
+      <tr><td>Many views need it</td><td><code>.environment(model)</code> + <code>@Environment(Model.self)</code></td></tr>
+      <tr><td>A small setting that survives restarts</td><td><code>@AppStorage("key")</code></td></tr>
+      <tr><td>Saved records</td><td>SwiftData <code>@Model</code> + <code>@Query</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="quiz" data-q="swift-sheet"></div>
+</div></section>
+
+<!-- ================= CHECKLISTS ================= -->
+<section class="page" id="p-checklists"><div class="wrap">
+  <div class="prev" style="grid-template-columns:minmax(0,1fr)">
+    <div><div class="num">Reference · read on your iPhone</div><h1>Checklists</h1><p>Run through these before you call any screen done.</p></div>
+  </div>
+  <h2>Design</h2>
+  <ul class="check">
+    <li>Looks right in dark mode</li>
+    <li>Survives the largest text size (text styles, no fixed font sizes)</li>
+    <li>Spacing only from 4, 8, 12, 16, 24</li>
+    <li>One clear most-important thing on the screen</li>
+    <li>Hierarchy from weight and <code>.secondary</code>, not many sizes</li>
+    <li>One accent colour, used for things you can tap</li>
+    <li>Empty, loading and error states designed</li>
+    <li>Tap targets at least 44×44 points; icon buttons have labels</li>
+    <li>Liquid Glass only on controls, not on content</li>
+    <li>Works on a small iPhone and in a big Mac window</li>
+  </ul>
+  <h2>Code review</h2>
+  <ul class="check">
+    <li>No <code>!</code> or <code>try!</code> in app code</li>
+    <li>Each piece of data has one source of truth</li>
+    <li>Models created with <code>@State</code>, not a plain <code>let</code></li>
+    <li>No sorting, network or heavy work inside <code>body</code></li>
+    <li>Errors shown to the user, not swallowed with <code>try?</code></li>
+    <li>Views under about 40 lines; extract subviews</li>
+    <li>Names say what things are: <code>completedHabits</code>, not <code>data2</code></li>
+    <li>Every unfamiliar API checked with <kbd>⌥</kbd>-click</li>
+  </ul>
+  <h2>Old code you'll see online</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Old</th><th>Status</th><th>Use instead</th></tr></thead>
+    <tbody>
+      <tr><td><code>NavigationView</code></td><td>Deprecated</td><td><code>NavigationStack</code>, <code>NavigationSplitView</code></td></tr>
+      <tr><td><code>.foregroundColor()</code></td><td>Deprecated</td><td><code>.foregroundStyle()</code></td></tr>
+      <tr><td><code>.cornerRadius()</code></td><td>Deprecated</td><td><code>.clipShape(.rect(cornerRadius:))</code></td></tr>
+      <tr><td><code>PreviewProvider</code></td><td>Deprecated</td><td><code>#Preview</code></td></tr>
+      <tr><td><code>ObservableObject</code>, <code>@Published</code>, <code>@StateObject</code></td><td>Still works</td><td><code>@Observable</code> + <code>@State</code></td></tr>
+    </tbody>
+  </table></div>
+  <h2>Free account and sharing</h2>
+  <ul>
+    <li>Free Apple Account: up to 3 apps per device and 3 devices; apps stop opening after 7 days until you run them from Xcode again.</li>
+    <li>TestFlight and the App Store need the paid Apple Developer Program.</li>
+  </ul>
+</div></section>
+
+<div class="wrap" id="endWrap">
+  <div class="endnav">
+    <a class="btn line" id="prevBtn" href="#home">← Previous</a>
+    <button class="btn line" id="doneBtn" type="button">Mark lesson as done</button>
+    <a class="btn blue" id="nextBtn" href="#setup">Next →</a>
+  </div>
+</div>
+</main>
+</div>
+
+<script>
+{
+const order=['home','setup','dice','tips','recipes','habits-data','habits-design','weather','habits-mac','review','capstone','swift-sheet','checklists'];
+const tracked=order.slice(1,11);
+const meta={
+ 'setup':['Hello on your iPhone','Install Xcode 27, run on simulator, Mac and iPhone','15 min'],
+ 'dice':['Dice roller','Views, modifiers, @State, animation','25 min'],
+ 'tips':['Tip calculator','Forms, optionals, @Observable, bindings','25 min'],
+ 'recipes':['Recipes list','Structs, lists, navigation, search','30 min'],
+ 'habits-data':['Habits: saving data','SwiftData, @Model, @Query','30 min'],
+ 'habits-design':['Habits: make it beautiful','Design, SF Symbols, Liquid Glass, haptics','30 min'],
+ 'weather':['Weather from the internet','async/await, JSON, loading and errors','30 min'],
+ 'habits-mac':['Habits on Mac and iPhone','Split view, Settings, shortcuts','30 min'],
+ 'review':['Review code with an agent','Debugging, Claude in Xcode, spotting AI bugs','40 min'],
+ 'capstone':['Your own app','Put it all together','Your pace'],
+ 'swift-sheet':['Swift for C and Python','Cheat sheet','Reference'],
+ 'checklists':['Checklists','Design, code review, old APIs','Reference']
+};
+const Q={
+ 'setup':[
+  ['Where does the iPhone simulator run in Xcode 27?',['In the separate Simulator app','Inside Device Hub','Only on a real iPhone'],1,'Xcode 27 runs simulators inside the new Device Hub, which also pairs real devices.'],
+  ['What do you turn on on the iPhone before running your own app?',['Developer Mode','Airplane Mode','Low Power Mode'],0,'Settings → Privacy & Security → Developer Mode. It appears once the phone has started pairing with Xcode.'],
+  ['With a free Apple Account, what happens after 7 days?',['Nothing','The app stops opening until you run it from Xcode again','The project is deleted'],1,'Free signing lasts 7 days. Run from Xcode again to renew it.']
+ ],
+ 'dice':[
+  ['Why can\'t a view change a plain var property?',['Views are structs, so they can\'t change themselves','Swift has no var','Buttons are read-only'],0,'That is the "self is immutable" error. @State stores the value outside the struct.'],
+  ['Text("Hi").padding().background(.orange): where is the orange?',['Only behind the letters','Behind the text and its padding','Outside the padding'],1,'Each modifier wraps everything above it, so padding is added first and the background covers it.'],
+  ['What does 1..<6 contain?',['1 to 6','1 to 5','0 to 5'],1,'..< leaves out the end. 1...6 includes it.']
+ ],
+ 'tips':[
+  ['What is the type of Double("abc")?',['Double, value 0','Double?, value nil','It crashes'],1,'Conversion can fail, so it returns an optional. ?? 0 gives a default.'],
+  ['An error mentions Binding<String>. What did you probably forget?',['A $','An import','A return'],0,'Controls like TextField need a binding, $value, to read and write.'],
+  ['Which view owns an @Observable model?',['Every view that reads it, with @State','The one that creates it, with @State','None; use a global'],1,'Create it once with @State and pass it down. In Xcode 27, @State creates the class only once.'],
+  ['What makes a SwiftUI view redraw?',['Calling redraw()','A change to state it reads','A timer'],1,'You change data, and SwiftUI updates the views that read it.','dice']
+ ],
+ 'recipes':[
+  ['var b = a, then b.minutes = 99. Recipe is a struct. What is a.minutes?',['99','Unchanged','Crash'],1,'Structs are copied on assignment. A class would be shared.'],
+  ['What does NavigationLink(value:) need from Recipe?',['Codable','Hashable','A body'],1,'Navigation uses the value as a key, so it must be Hashable.'],
+  ['What does nums.filter { $0 > 3 } do?',['Keeps items greater than 3','Removes items greater than 3','Sorts them'],0,'filter keeps items where the closure returns true, like a list comprehension with if.'],
+  ['The safest way to use an optional?',['value!','if let value { … } or ??','Ignore it'],1,'! crashes on nil. if let, guard let and ?? handle the missing case.','tips']
+ ],
+ 'habits-data':[
+  ['What keeps a list in sync with SwiftData?',['@Query','@AppStorage','A timer'],0,'@Query fetches records and updates the view when they change.'],
+  ['Why is streak not saved in the database?',['It is computed from completedDays','SwiftData can\'t store Int','It is private'],0,'Computed properties are worked out on each read, so they never go stale.'],
+  ['Why must @Model be a class?',['Saved records need one shared identity','Classes are faster','Structs can\'t have methods'],0,'Many views share and edit the same record.'],
+  ['What do lists need from their items?',['A stable id (Identifiable)','A colour','Codable'],0,'SwiftUI tracks rows by id when data changes.','recipes']
+ ],
+ 'habits-design':[
+  ['Best way to size the habit name?',['.font(.system(size: 17))','.font(.headline)','.font(.largeTitle)'],1,'Text styles follow the user\'s text size setting.'],
+  ['Where does Liquid Glass belong?',['On every row','On controls that float over content','Behind all text'],1,'Toolbars and buttons get it automatically. Keep content solid.'],
+  ['What is the minimum comfortable tap target?',['24×24 points','44×44 points','100×100 points'],1,'Apple recommends at least 44×44 points.'],
+  ['What does inMemory: true do in a preview?',['Uses a throwaway database','Deletes your data','Syncs to iCloud'],0,'Previews never touch your real data.','habits-data']
+ ],
+ 'weather':[
+  ['What does .task(id: city) do when city changes?',['Nothing','Cancels the old load and starts a new one','Runs both'],1,'That is why the model ignores cancellation errors.'],
+  ['Fetching works on iPhone but fails on Mac. Why?',['The Mac sandbox needs Outgoing Connections (Client)','Macs can\'t use URLSession','JSON is iOS-only'],0,'Mac apps are sandboxed; tick the box in Signing & Capabilities.'],
+  ['The JSON key is "temperature_2m" but your property is temperature. You need…',['CodingKeys','@Model','A class'],0,'CodingKeys maps JSON names to Swift names.'],
+  ['What does try? return when a call throws?',['nil','0','It crashes'],0,'try? turns an error into nil.','tips']
+ ],
+ 'habits-mac':[
+  ['Which view gives a sidebar on Mac and a push stack on iPhone?',['NavigationStack','NavigationSplitView','TabView'],1,'It collapses automatically on iPhone.'],
+  ['Why wrap Settings in #if os(macOS)?',['Settings scenes exist only on macOS','It is faster','To hide it from the App Store'],0,'Use #if os() for small platform-only parts.'],
+  ['Why set selection to nil before deleting a habit?',['So the detail never shows a deleted record','To save memory','SwiftData requires it'],0,'Showing a deleted record is a bug waiting to happen.'],
+  ['Why .secondary instead of .gray?',['It adapts to dark mode and contrast settings','It is shorter','Gray doesn\'t exist'],0,'Semantic styles adapt automatically.','habits-design']
+ ],
+ 'review':[
+  ['You have 12 build errors. Where do you start?',['The last one','The first one','Any'],1,'Later errors are often caused by the first.'],
+  ['An AI uses a modifier you\'ve never seen. First step?',['Trust it','⌥-click it or build to check it exists','Rewrite the app'],1,'AI tools sometimes invent APIs. The compiler and docs decide.'],
+  ['Before letting an agent edit your project, you should…',['Commit with Git so you can undo','Turn off previews','Delete your tests'],0,'Then you can always go back.'],
+  ['What does await do?',['Blocks the whole app','Pauses this function while the UI keeps running','Starts a thread'],1,'The main thread stays free, so the UI never freezes.','weather']
+ ],
+ 'swift-sheet':[
+  ['What happens when an Int overflows in Swift?',['It wraps around like C','The program stops with an error','It becomes a Double'],1,'Overflow traps. Use &+ if you really want wrapping.'],
+  ['Does Swift convert Int to Double automatically?',['Yes','No, write Double(x)','Only in print'],1,'No implicit numeric conversions.'],
+  ['Must a Swift switch handle every case?',['Yes, or use default','No','Only for strings'],0,'Switches are exhaustive and never fall through.']
+ ]
+};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let done=new Set(store.get('swiftcourse2.done',[]));
+let answers=store.get('swiftcourse2.answers',{});
+
+/* code: highlight and mark changed lines (source lines starting with +) */
+const KW=new Set('let var func struct class enum protocol extension import return if else guard switch case default for in while repeat break continue some any self Self init deinit throws throw try await async do catch where true false nil private public internal fileprivate static mutating inout weak final override as is get set typealias actor nonisolated defer lazy super'.split(' '));
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RE=/(\/\/[^\n]*|\/\*.*?\*\/)|("(?:\\.|[^"\\\n])*")|([@#][A-Za-z_]\w*)|(\b\d[\d_]*(?:\.\d+)?\b)|(\b[A-Za-z_]\w*\b)/g;
+function hl(src){let out='',last=0,m;RE.lastIndex=0;while((m=RE.exec(src))){out+=esc(src.slice(last,m.index));last=m.index+m[0].length;const cls=m[1]?'c':m[2]?'s':m[3]?'a':m[4]?'n':KW.has(m[5])?'k':/^[A-Z]/.test(m[5])?'t':'';out+=cls?'<span class="'+cls+'">'+esc(m[0])+'</span>':esc(m[0])}return out+esc(src.slice(last))}
+$$('.code pre').forEach(pre=>{
+  const code=pre.querySelector('code');const lines=code.textContent.split('\n');
+  const plain=pre.dataset.plain==='1';let anyAdd=false;
+  const clean=lines.map(l=>{const a=l.startsWith('+');if(a)anyAdd=true;return a?l.slice(1):l});
+  code.innerHTML=lines.map((l,i)=>{const t=clean[i];return '<span class="ln'+(l.startsWith('+')?' add':'')+'">'+(t?(plain?esc(t):hl(t)):' ')+'</span>'}).join('');
+  const raw=clean.join('\n');
+  const hd=document.createElement('div');hd.className='hd';
+  const name=document.createElement('span');name.textContent=pre.dataset.file||'Swift';
+  const b=document.createElement('button');b.textContent='Copy';b.type='button';
+  b.addEventListener('click',()=>{
+    const ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1600)};
+    const fallback=()=>{const r=document.createRange();r.selectNodeContents(code);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected: press ⌘C'};
+    try{navigator.clipboard.writeText(raw).then(ok,fallback)}catch{fallback()}
+  });
+  hd.append(name,b);pre.before(hd);
+  if(anyAdd){const lg=document.createElement('p');lg.className='legend';lg.innerHTML='<i></i>New or changed lines';pre.parentElement.after(lg)}
+});
+
+/* quizzes */
+function renderQuiz(box){
+  const id=box.dataset.q,qs=Q[id]||[];const saved=answers[id]||{};
+  box.innerHTML='';
+  const h=document.createElement('h3');h.textContent='Quick quiz';box.append(h);
+  qs.forEach(([q,opts,a,why,from],i)=>{
+    const d=document.createElement('div');d.className='qq';
+    const p=document.createElement('p');p.textContent=(i+1)+'. '+q;
+    if(from){const t=document.createElement('span');t.className='tag';t.textContent='review: lesson '+(order.indexOf(from)-1);p.append(t)}
+    d.append(p);
+    const o=document.createElement('div');o.className='opts';
+    const w=document.createElement('div');w.className='why';
+    const show=pick=>{[...o.children].forEach((btn,j)=>{btn.disabled=true;if(j===a)btn.classList.add('right');else if(j===pick)btn.classList.add('wrong')});w.textContent=(pick===a?'Correct. ':'Not quite. ')+why};
+    opts.forEach((t,j)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{answers[id]={...(answers[id]||{}),[i]:j};store.set('swiftcourse2.answers',answers);show(j);score()});o.append(b)});
+    d.append(o,w);box.append(d);
+    if(saved[i]!=null)show(saved[i]);
+  });
+  const sc=document.createElement('div');sc.className='score';box.append(sc);
+  const reset=document.createElement('button');reset.type='button';reset.className='btn line';reset.style.marginTop='12px';reset.textContent='Try again';
+  reset.addEventListener('click',()=>{delete answers[id];store.set('swiftcourse2.answers',answers);renderQuiz(box)});
+  function score(){const s=answers[id]||{};const n=Object.keys(s).length;const r=Object.entries(s).filter(([i,j])=>qs[i][2]===j).length;sc.textContent=n?r+' of '+qs.length+' correct'+(n<qs.length?' so far':r===qs.length?'. Perfect!':''):'';reset.style.display=n?'':'none'}
+  box.append(reset);score();
+}
+$$('.quiz').forEach(renderQuiz);
+
+/* modifier demo */
+const modOrders={a:['Text("Hello")','    .padding()','    .background(.orange)'],b:['Text("Hello")','    .background(.orange)','    .padding()']};
+const modCaps={a:'Padding first, then background: the orange fills the padding too.',b:'Background first, then padding: the orange hugs the text; the padding (dashed) stays clear.'};
+let mod='a';
+function drawMod(){$('#modCode').innerHTML=hl(modOrders[mod].join('\n'));$('#modCap').textContent=modCaps[mod];$('#modBox').className='box '+mod}
+$('#modSwap').addEventListener('click',()=>{mod=mod==='a'?'b':'a';drawMod()});
+drawMod();
+
+/* home list */
+$('#homeList').innerHTML=order.slice(1).map(id=>{const n=id==='capstone'?'★':id==='swift-sheet'?'S':id==='checklists'?'✓':String(order.indexOf(id)-1);return '<li><a href="#'+id+'" data-s="'+id+'"><span class="n">'+n+'</span><span><b>'+esc(meta[id][0])+'</b><small>'+esc(meta[id][1])+'</small></span><span class="tm">'+esc(meta[id][2])+'</span></a></li>'}).join('');
+
+/* routing and progress */
+const side=$('#side'),menu=$('#menuBtn');
+function progress(){
+  const n=tracked.filter(id=>done.has(id)).length;
+  $('#barFill').style.width=(n/tracked.length*100)+'%';$('#pct').textContent=n+' of '+tracked.length+' done';
+  $$('nav.side a').forEach(a=>a.classList.toggle('done',done.has(a.dataset.p)));
+  $$('#homeList a').forEach(a=>a.classList.toggle('done',done.has(a.dataset.s)));
+  const next=tracked.find(id=>!done.has(id));const sb=$('#startBtn');
+  if(n===0){sb.textContent='Start lesson 0';sb.href='#setup'}
+  else if(next){sb.textContent='Continue: '+meta[next][0];sb.href='#'+next}
+  else{sb.textContent='All done. Open the checklists';sb.href='#checklists'}
+}
+function setDone(id){const db=$('#doneBtn');db.style.display=tracked.includes(id)?'':'none';db.classList.toggle('is',done.has(id));db.textContent=done.has(id)?'✓ Done':'Mark lesson as done'}
+function route(){
+  let id=location.hash.slice(1);if(!order.includes(id))id='home';
+  $$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
+  $$('nav.side a').forEach(a=>{if(a.dataset.p===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const i=order.indexOf(id),prev=$('#prevBtn'),next=$('#nextBtn');
+  $('#endWrap').style.display=id==='home'?'none':'';
+  if(i>0){prev.href='#'+order[i-1];prev.textContent='← '+(i===1?'Start here':meta[order[i-1]][0])}
+  if(i<order.length-1){next.style.visibility='';next.href='#'+order[i+1];next.textContent=meta[order[i+1]][0]+' →'}else next.style.visibility='hidden';
+  $('#doneBtn').dataset.id=id;setDone(id);
+  side.classList.remove('open');menu.setAttribute('aria-expanded','false');
+  window.scrollTo(0,0);
+}
+$('#doneBtn').addEventListener('click',e=>{const id=e.currentTarget.dataset.id;if(done.has(id))done.delete(id);else done.add(id);store.set('swiftcourse2.done',[...done]);progress();setDone(id)});
+menu.addEventListener('click',()=>{const o=side.classList.toggle('open');menu.setAttribute('aria-expanded',String(o))});
+addEventListener('hashchange',route);
+progress();route();
+}
+</script>
+</body>
+</html>
