@@ -193,6 +193,71 @@ ul.check li:before{content:"";position:absolute;left:2px;top:11px;width:18px;hei
 @media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+/* ---- simple words ---- */
+.simple{margin:22px 0;padding:18px;border-radius:18px;border:2px solid var(--or);background:color-mix(in srgb,var(--orsoft) 45%,var(--bg))}
+.simple h3{margin:0 0 12px}
+.simple .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.simple .sc{background:var(--bg);border-radius:14px;padding:12px 14px;transition:transform .25s,box-shadow .25s}
+.simple .sc:hover{transform:translateY(-4px) rotate(-.5deg);box-shadow:0 14px 26px -18px rgba(0,0,0,.45)}
+.simple .sc i{font-style:normal;font-size:30px;display:block;line-height:1.2}
+.simple .sc b{display:block;margin:4px 0 2px}
+.simple .sc span{font-size:15px;color:var(--mute)}
+/* ---- file map ---- */
+.map{display:grid;gap:8px;margin:12px 0;font:600 13.5px var(--mono)}
+.map .box2{border:2px dashed var(--line);border-radius:14px;padding:8px;display:grid;gap:8px}
+.map button{text-align:left;border:2px solid transparent;border-radius:10px;padding:10px 12px;min-height:44px;transition:transform .15s,border-color .15s;overflow-wrap:anywhere}
+.map button:hover{transform:translateX(5px)}
+.map button.sel{border-color:var(--ink);animation:pop .35s}
+.map small{display:block;font:500 13px var(--sans);opacity:.8}
+.map .m1{background:rgba(140,140,150,.18)}.map .m2{background:rgba(10,132,255,.18)}.map .m3{background:rgba(255,149,0,.22)}.map .m4{background:rgba(52,199,89,.22)}.map .m5{background:rgba(175,82,222,.2)}.map .m6{background:rgba(255,55,95,.18)}
+.say{background:var(--panel);border-radius:12px;padding:12px 14px;margin:8px 0;min-height:52px}
+.say.go{animation:rise .3s}
+/* ---- code helpers ---- */
+.where{margin:0;max-width:none;padding:8px 14px;font:600 13.5px var(--sans);background:color-mix(in srgb,var(--blue) 11%,var(--codebg));border-bottom:1px solid var(--line)}
+.code .ln[tabindex]{cursor:pointer}
+.code .ln[tabindex]:hover{background:color-mix(in srgb,var(--blue) 13%,transparent)}
+.code .ln.cur{background:color-mix(in srgb,var(--blue) 26%,transparent);box-shadow:inset 4px 0 var(--blue)}
+.ex{border-top:1px solid var(--line);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg)}
+.ex p{margin:0;flex:1 1 100%;font-size:15.5px;max-width:none}
+.ex p.new{animation:rise .3s}
+.ex button{border:1px solid var(--line);background:var(--panel);border-radius:99px;min-height:38px;padding:0 16px;font-weight:650;font-size:14px}
+.ex button.play{background:var(--blue);border-color:var(--blue);color:#fff}
+.ex small{color:var(--mute);margin-inline-start:auto}
+details.full,details.ans{margin:8px 0}
+details.full>summary,details.ans>summary{cursor:pointer;font-weight:650;color:var(--blue);min-height:40px;display:flex;align-items:center}
+/* ---- live phone demos ---- */
+.prev .mk button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+.prev .mk input{width:100%;border:0;background:#e3e3e8;border-radius:8px;padding:5px 8px;font-size:11px;color:#111;margin-bottom:8px}
+.try{display:block;text-align:center;font-size:13px;font-weight:700;color:var(--or);margin-top:8px;animation:nudge 1.6s ease-in-out infinite}
+.shake{animation:shake .5s}
+.spin{animation:spin 14s linear infinite;transform-origin:20px 20px}
+/* ---- motion ---- */
+.page.on{animation:rise .45s ease both}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.hero{background:linear-gradient(120deg,#f05138,#ff8a3d,#f05138,#ff5f6d);background-size:300% 300%;animation:flow 12s ease infinite}
+.hero svg{animation:float 6s ease-in-out infinite}
+.lessons li{animation:rise .5s ease both}
+.lessons li:nth-child(2){animation-delay:.05s}.lessons li:nth-child(3){animation-delay:.1s}.lessons li:nth-child(4){animation-delay:.15s}.lessons li:nth-child(5){animation-delay:.2s}.lessons li:nth-child(6){animation-delay:.25s}.lessons li:nth-child(n+7){animation-delay:.3s}
+.lessons a{transition:transform .2s,box-shadow .2s,border-color .2s}
+.lessons a:hover{transform:translateY(-3px);box-shadow:0 12px 24px -18px rgba(0,0,0,.5)}
+.lessons .n{transition:transform .3s}.lessons a:hover .n{transform:rotate(-10deg) scale(1.12)}
+.btn{transition:transform .15s,filter .15s}.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}.btn:active{transform:scale(.96)}
+.how div{transition:transform .2s}.how div:hover{transform:translateY(-4px)}
+.act{transition:transform .2s,box-shadow .2s}.act:hover{box-shadow:0 14px 30px -24px rgba(0,0,0,.55)}
+.qq button.right{animation:pop .45s}.qq button.wrong{animation:shake .45s}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:50;pointer-events:none;animation:fall 2.2s cubic-bezier(.3,.6,.6,1) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-6px) rotate(-3deg)}40%,80%{transform:translateX(6px) rotate(3deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes nudge{50%{transform:translateY(-4px)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes flow{50%{background-position:100% 50%}}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(720deg);opacity:.2}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.confetti{display:none}}
+</style>
 </head>
 <body>
 
@@ -321,8 +386,8 @@ ul.check li:before{content:"";position:absolute;left:2px;top:11px;width:18px;hei
   <div class="wrap">
     <h2>How each lesson works</h2>
     <div class="how">
-      <div><b>Preview on your iPhone</b><span>2 minutes: what you'll build and what's new.</span></div>
-      <div><b>Build on your Mac</b><span>Short steps. Changed lines are highlighted. Run after every step.</span></div>
+      <div><b>Play with the preview</b><span>The phone picture at the top of each lesson really works. Tap it.</span></div>
+      <div><b>Build on your Mac</b><span>Short steps. Tap any code line to see what it means in plain words.</span></div>
       <div><b>Break it, change it</b><span>Cause an error on purpose, then make the app yours.</span></div>
       <div><b>3 challenges and a quiz</b><span>Two easy, one harder. The quiz works on your iPhone.</span></div>
     </div>
@@ -349,6 +414,13 @@ ul.check li:before{content:"";position:absolute;left:2px;top:11px;width:18px;hei
       <ul class="chips"><li>Xcode 27</li><li>Device Hub</li><li>Previews</li><li>Signing</li></ul>
     </div>
   </div>
+
+  <div class="simple"><h3>In simple words</h3><div class="g"><div class="sc"><i aria-hidden="true">🧰</i><b>Xcode</b><span>The program on your Mac where you write apps. Like a text editor, compiler and phone emulator in one.</span></div><div class="sc"><i aria-hidden="true">🧱</i><b>View</b><span>Anything you see on screen: a text, a picture, a button.</span></div><div class="sc"><i aria-hidden="true">🪞</i><b>Preview</b><span>A live picture of your screen on the right side. It changes while you type.</span></div><div class="sc"><i aria-hidden="true">🔑</i><b>Signing</b><span>Proof that the app is yours, so your iPhone agrees to run it.</span></div></div></div>
+
+  <h2>Where do I type things?</h2>
+  <p>Every screen file has the same shape. Tap a coloured part.</p>
+  <div class="map"><button type="button" class="m1" data-say="Always the first line. Type it once.">import SwiftUI<small>the toolbox</small></button><div class="box2"><button type="button" class="m2" data-say="Everything about this screen lives between this line and its closing }.">struct ContentView: View {<small>your screen starts</small></button><button type="button" class="m3" data-say="Values the screen remembers, and helpers like &quot;private var message&quot;. Inside struct, but OUTSIDE body.">    @State private var value = 1<small>DATA and helpers go here</small></button><div class="box2"><button type="button" class="m4" data-say="Only things that appear on screen: Text, Image, Button, stacks.">var body: some View {<small>what you SEE goes here</small></button><button type="button" class="m5" data-say="Put a new thing inside the VStack { } to add it to the screen.">    Text("Hi")<small>a thing on screen</small></button><button type="button" class="m5" data-say="A line starting with a dot changes the thing directly above it. .font goes under a Text, never alone.">        .font(.title)<small>a modifier, right under its thing</small></button></div></div><button type="button" class="m6" data-say="Outside everything, after the last }. You can have several, each with its own name.">#Preview { ContentView() }<small>at the very bottom</small></button></div>
+  <p class="say" aria-live="polite">👆 Tap a part to see what belongs there.</p>
 
   <h2>Set up</h2>
   <ol class="st">
@@ -391,11 +463,29 @@ struct ContentView: View {
 
   <div class="act brk"><h3>Break it</h3><p>Delete the closing <code>"</code> after <code>Hello, Alex!</code>. Read the red error, then put it back.</p><div class="err">Unterminated string literal</div><p>Click the red mark next to the line to see the full message. Many errors come with a <b>Fix</b> button.</p></div>
   <div class="act chg"><h3>Change it</h3><p>Use your name. Add a second <code>Text</code> under it with your favourite language.</p></div>
-  <div class="act chl"><h3>Challenges</h3><ol>
-    <li>Add a dark-mode preview: <code>#Preview("Dark") { ContentView().preferredColorScheme(.dark) }</code> <span class="lvl">easy</span></li>
-    <li>Find another symbol with <kbd>⇧⌘L</kbd> (the Library) and use it. <span class="lvl">easy</span></li>
-    <li>Make the text big and bold with <code>.font(.largeTitle.bold())</code>, then try <code>.title</code> and <code>.caption</code>. Which looks best? <span class="lvl">harder</span></li>
-  </ol></div>
+  <div class="act chl"><h3>Challenges</h3><ol><li><b>Dark preview.</b> At the very bottom of the file, after the last <code>}</code>, add a second preview named "Dark". <span class="lvl">easy</span></li><li><b>New icon.</b> Press <kbd>⇧⌘L</kbd>, pick a symbol, and write its name instead of <code>"swift"</code>. <span class="lvl">easy</span></li><li><b>Big title.</b> On a new line right under <code>Text(…)</code>, type <code>.font(.largeTitle.bold())</code>. Then try <code>.font(.title)</code> and <code>.font(.caption)</code>. <span class="lvl">harder</span></li></ol><details class="ans"><summary>👀 Show me: challenge 1–3, the finished file</summary><div class="code"><pre data-file="ContentView.swift"><code>import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack {
+            Image(systemName: "star.fill")
+                .imageScale(.large)
+                .foregroundStyle(.orange)
+            Text("Hello, Alex!")
+                .font(.largeTitle.bold())
+        }
+        .padding()
+    }
+}
+
+#Preview {
+    ContentView()
+}
+
+#Preview("Dark") {
+    ContentView()
+        .preferredColorScheme(.dark)
+}</code></pre></div></details></div>
   <div class="quiz" data-q="setup"></div>
 </div></section>
 
@@ -414,6 +504,13 @@ struct ContentView: View {
       <ul class="chips"><li>Views and modifiers</li><li>Stacks</li><li>@State</li><li>Button</li><li>Animation</li><li>let, var</li></ul>
     </div>
   </div>
+
+  <div class="simple"><h3>In simple words</h3><div class="g"><div class="sc"><i aria-hidden="true">📦</i><b>@State</b><span>A box the app watches. Change what is in the box and the screen redraws itself.</span></div><div class="sc"><i aria-hidden="true">🥞</i><b>Stacks</b><span>VStack puts things under each other. HStack puts them side by side.</span></div><div class="sc"><i aria-hidden="true">🎨</i><b>Modifier</b><span>A line starting with a dot. It changes the thing written right above it.</span></div><div class="sc"><i aria-hidden="true">🔘</i><b>Button</b><span>Has two parts: the word you see, and the code that runs on tap.</span></div></div></div>
+
+  <h2>Where do I type things?</h2>
+  <p>Every screen file has the same shape. Tap a coloured part.</p>
+  <div class="map"><button type="button" class="m1" data-say="Always the first line. Type it once.">import SwiftUI<small>the toolbox</small></button><div class="box2"><button type="button" class="m2" data-say="Everything about this screen lives between this line and its closing }.">struct ContentView: View {<small>your screen starts</small></button><button type="button" class="m3" data-say="Values the screen remembers, and helpers like &quot;private var message&quot;. Inside struct, but OUTSIDE body.">    @State private var value = 1<small>DATA and helpers go here</small></button><div class="box2"><button type="button" class="m4" data-say="Only things that appear on screen: Text, Image, Button, stacks.">var body: some View {<small>what you SEE goes here</small></button><button type="button" class="m5" data-say="Put a new thing inside the VStack { } to add it to the screen.">    Text("Hi")<small>a thing on screen</small></button><button type="button" class="m5" data-say="A line starting with a dot changes the thing directly above it. .font goes under a Text, never alone.">        .font(.title)<small>a modifier, right under its thing</small></button></div></div><button type="button" class="m6" data-say="Outside everything, after the last }. You can have several, each with its own name.">#Preview { ContentView() }<small>at the very bottom</small></button></div>
+  <p class="say" aria-live="polite">👆 Tap a part to see what belongs there.</p>
 
   <h2>Build it</h2>
   <ol class="st">
@@ -472,6 +569,36 @@ struct ContentView: View {
                     value = Int.random(in: 1...6)
 +                }
             }</code></pre></div>
+      <details class="full"><summary>Lost? Show the whole file</summary><div class="code"><pre data-file="ContentView.swift"><code>import SwiftUI
+
+struct ContentView: View {
+    @State private var value = 1
+
+    var body: some View {
+        VStack(spacing: 32) {
+            Image(systemName: "die.face.\(value).fill")
+                .font(.system(size: 120))
+                .foregroundStyle(.orange)
+                .contentTransition(.symbolEffect(.replace))
+            Text("You rolled \(value)")
+                .font(.title2.bold())
+                .contentTransition(.numericText())
+            Button("Roll") {
+                withAnimation(.snappy) {
+                    value = Int.random(in: 1...6)
+                }
+            }
+            .buttonStyle(.glassProminent)
+            .controlSize(.large)
+        }
+        .padding()
+        .frame(minWidth: 320, minHeight: 420)
+    }
+}
+
+#Preview {
+    ContentView()
+}</code></pre></div></details>
       <p class="see">Run it on your iPhone. The die and number animate.</p></li>
   </ol>
 
@@ -496,6 +623,114 @@ struct ContentView: View {
     <li>Keep the last 5 rolls in <code>@State private var history: [Int] = []</code>, show them in a row, and show their average as a <code>Double</code>. <span class="lvl">harder</span></li>
   </ol>
   <details class="why"><summary>Hint for challenge 3</summary><p><code>history.append(value)</code>, then <code>if history.count > 5 { history.removeFirst() }</code>. Average: <code>Double(history.reduce(0, +)) / Double(history.count)</code>. Swift never converts <code>Int</code> to <code>Double</code> automatically.</p></details></div>
+  <div class="act chl"><h3>Stuck? Answers</h3><details class="ans"><summary>👀 Show me: challenge 1, Jackpot and Ouch</summary><div class="code"><pre data-file="ContentView.swift"><code>import SwiftUI
+
+struct ContentView: View {
+    @State private var value = 1
+
+    // a helper: inside struct, outside body
+    private var message: String {
+        switch value {
+        case 6: "Jackpot!"
+        case 1: "Ouch!"
+        default: ""
+        }
+    }
+
+    var body: some View {
+        VStack(spacing: 32) {
+            Image(systemName: "die.face.\(value).fill")
+                .font(.system(size: 120))
+                .foregroundStyle(.orange)
+                .contentTransition(.symbolEffect(.replace))
+            Text("You rolled \(value) \(message)")
+                .font(.title2.bold())
+                .contentTransition(.numericText())
+            Button("Roll") {
+                withAnimation(.snappy) {
+                    value = Int.random(in: 1...6)
+                }
+            }
+            .buttonStyle(.glassProminent)
+            .controlSize(.large)
+        }
+        .padding()
+        .frame(minWidth: 320, minHeight: 420)
+    }
+}
+
+#Preview {
+    ContentView()
+}</code></pre></div></details><details class="ans"><summary>👀 Show me: challenge 2, two dice</summary><div class="code"><pre data-file="ContentView.swift"><code>import SwiftUI
+
+struct ContentView: View {
+    @State private var first = 1
+    @State private var second = 1
+
+    var body: some View {
+        VStack(spacing: 32) {
+            HStack(spacing: 24) {
+                Image(systemName: "die.face.\(first).fill")
+                Image(systemName: "die.face.\(second).fill")
+            }
+            .font(.system(size: 90))
+            .foregroundStyle(.orange)
+            Text("Sum: \(first + second)")
+                .font(.title2.bold())
+            Button("Roll") {
+                first = Int.random(in: 1...6)
+                second = Int.random(in: 1...6)
+            }
+            .buttonStyle(.glassProminent)
+        }
+        .padding()
+        .frame(minWidth: 320, minHeight: 420)
+    }
+}
+
+#Preview {
+    ContentView()
+}</code></pre></div></details><details class="ans"><summary>👀 Show me: challenge 3, last 5 rolls</summary><div class="code"><pre data-file="ContentView.swift"><code>import SwiftUI
+
+struct ContentView: View {
+    @State private var value = 1
+    @State private var history: [Int] = []
+
+    private var average: Double {
+        if history.isEmpty { return 0 }
+        return Double(history.reduce(0, +)) / Double(history.count)
+    }
+
+    var body: some View {
+        VStack(spacing: 32) {
+            Image(systemName: "die.face.\(value).fill")
+                .font(.system(size: 120))
+                .foregroundStyle(.orange)
+                .contentTransition(.symbolEffect(.replace))
+            Text("You rolled \(value)")
+                .font(.title2.bold())
+                .contentTransition(.numericText())
+            Button("Roll") {
+                withAnimation(.snappy) {
+                    value = Int.random(in: 1...6)
+                    history.append(value)
+                    if history.count &gt; 5 { history.removeFirst() }
+                }
+            }
+            .buttonStyle(.glassProminent)
+            .controlSize(.large)
+            Text(history.map { String($0) }.joined(separator: "  "))
+            Text("Average: \(average, specifier: "%.1f")")
+                .foregroundStyle(.secondary)
+        }
+        .padding()
+        .frame(minWidth: 320, minHeight: 420)
+    }
+}
+
+#Preview {
+    ContentView()
+}</code></pre></div></details></div>
   <div class="quiz" data-q="dice"></div>
 </div></section>
 
@@ -514,6 +749,8 @@ struct ContentView: View {
       <ul class="chips"><li>Form</li><li>TextField, Picker, Stepper</li><li>Optionals</li><li>@Observable</li><li>Bindings ($)</li></ul>
     </div>
   </div>
+
+  <div class="simple"><h3>In simple words</h3><div class="g"><div class="sc"><i aria-hidden="true">🧮</i><b>Model</b><span>A separate place for the numbers and the maths, away from the drawing.</span></div><div class="sc"><i aria-hidden="true">🔗</i><b>$ (binding)</b><span>A two-way cable: typing changes the value, and the value changes the box.</span></div><div class="sc"><i aria-hidden="true">❓</i><b>Optional</b><span>A box that may be empty. ?? 0 means "if empty, use 0".</span></div><div class="sc"><i aria-hidden="true">👀</i><b>@Observable</b><span>"Watch my values and redraw the screen when they change."</span></div></div></div>
 
   <h2>Build it</h2>
   <ol class="st">
@@ -597,6 +834,48 @@ struct ContentView: View {
 +        }
 +    }
 +}</code></pre></div>
+      <details class="full"><summary>Lost? Show the whole file</summary><div class="code"><pre data-file="ContentView.swift"><code>import SwiftUI
+
+struct ContentView: View {
+    @State private var model = TipModel()
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                BillInputs(model: model)
+                Section("Each person pays") {
+                    Text(model.perPerson, format: .currency(code: "USD"))
+                        .font(.largeTitle.bold())
+                        .contentTransition(.numericText())
+                        .animation(.snappy, value: model.perPerson)
+                }
+            }
+            .navigationTitle("Split the bill")
+        }
+    }
+}
+
+struct BillInputs: View {
+    @Bindable var model: TipModel
+
+    var body: some View {
+        Section("Bill") {
+            TextField("Amount", text: $model.billText)
+                #if os(iOS)
+                .keyboardType(.decimalPad)
+                #endif
+            Picker("Tip", selection: $model.tipPercent) {
+                ForEach([10, 15, 20, 25], id: \.self) { Text("\($0)%") }
+            }
+            .pickerStyle(.segmented)
+            Stepper("\(model.people) people", value: $model.people, in: 1...20)
+        }
+    }
+}
+
+#Preview {
+    ContentView()
+}</code></pre></div></details>
       <p class="see">Run on your iPhone: a number keypad appears, and the total rolls as you type.</p></li>
   </ol>
 
@@ -614,6 +893,74 @@ struct ContentView: View {
     <li>Round each person's share up to a whole number with <code>perPerson.rounded(.up)</code> behind a <code>Toggle</code>. <span class="lvl">easy</span></li>
     <li>Replace <code>billText</code> with <code>var bill = 0.0</code> and <code>TextField("Amount", value: $model.bill, format: .currency(code: "USD"))</code>. What changes for the user? <span class="lvl">harder</span></li>
   </ol></div>
+  <div class="act chl"><h3>Stuck? Answers</h3><details class="ans"><summary>👀 Show me: challenge 1 and 2, total and round up</summary><div class="code"><pre data-file="TipModel.swift"><code>import Foundation
+import Observation
+
+@Observable
+class TipModel {
+    var billText = ""
+    var tipPercent = 15
+    var people = 2
+    var roundUp = false
+
+    var bill: Double {
+        Double(billText) ?? 0
+    }
+
+    var total: Double {
+        bill * (1 + Double(tipPercent) / 100)
+    }
+
+    var perPerson: Double {
+        let share = total / Double(people)
+        return roundUp ? share.rounded(.up) : share
+    }
+}</code></pre></div><div class="code"><pre data-file="ContentView.swift"><code>import SwiftUI
+
+struct ContentView: View {
+    @State private var model = TipModel()
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                BillInputs(model: model)
+                Toggle("Round up", isOn: $model.roundUp)
+                Section("Total with tip") {
+                    Text(model.total, format: .currency(code: "USD"))
+                }
+                Section("Each person pays") {
+                    Text(model.perPerson, format: .currency(code: "USD"))
+                        .font(.largeTitle.bold())
+                        .contentTransition(.numericText())
+                        .animation(.snappy, value: model.perPerson)
+                }
+            }
+            .navigationTitle("Split the bill")
+        }
+    }
+}
+
+struct BillInputs: View {
+    @Bindable var model: TipModel
+
+    var body: some View {
+        Section("Bill") {
+            TextField("Amount", text: $model.billText)
+                #if os(iOS)
+                .keyboardType(.decimalPad)
+                #endif
+            Picker("Tip", selection: $model.tipPercent) {
+                ForEach([10, 15, 20, 25], id: \.self) { Text("\($0)%") }
+            }
+            .pickerStyle(.segmented)
+            Stepper("\(model.people) people", value: $model.people, in: 1...20)
+        }
+    }
+}
+
+#Preview {
+    ContentView()
+}</code></pre></div></details><details class="ans"><summary>👀 Show me: challenge 3, number text field</summary><p>In the model use <code>var bill = 0.0</code> and delete <code>billText</code>. In the view use <code>TextField("Amount", value: $model.bill, format: .currency(code: "USD"))</code>. The box now shows money formatting, and the number updates when you press Return or leave the box, not on every key.</p></details></div>
   <div class="quiz" data-q="tips"></div>
 </div></section>
 
@@ -637,6 +984,8 @@ struct ContentView: View {
       <ul class="chips"><li>struct, enum</li><li>Identifiable, Hashable</li><li>List</li><li>NavigationStack</li><li>Closures</li><li>Search</li></ul>
     </div>
   </div>
+
+  <div class="simple"><h3>In simple words</h3><div class="g"><div class="sc"><i aria-hidden="true">🗂️</i><b>struct</b><span>A form with blank fields. Each recipe is one filled-in form.</span></div><div class="sc"><i aria-hidden="true">📜</i><b>List</b><span>Give it your recipes and it makes one row for each.</span></div><div class="sc"><i aria-hidden="true">🚪</i><b>Navigation</b><span>Tap a row, a new screen slides in. Swipe to go back.</span></div><div class="sc"><i aria-hidden="true">🔍</i><b>Filter</b><span>Keep only the items that match what was typed.</span></div></div></div>
 
   <h2>Build it</h2>
   <ol class="st">
@@ -764,6 +1113,41 @@ struct RecipeDetail: View {
         }
     }
 }</code></pre></div>
+      <details class="full"><summary>Lost? Show the whole file</summary><div class="code"><pre data-file="ContentView.swift"><code>import SwiftUI
+
+struct ContentView: View {
+    @State private var search = ""
+
+    private var recipes: [Recipe] {
+        let sorted = Recipe.samples.sorted { $0.minutes &lt; $1.minutes }
+        if search.isEmpty { return sorted }
+        return sorted.filter { $0.name.localizedStandardContains(search) }
+    }
+
+    var body: some View {
+        NavigationStack {
+            List(recipes) { recipe in
+                NavigationLink(value: recipe) {
+                    RecipeRow(recipe: recipe)
+                }
+            }
+            .navigationTitle("Recipes")
+            .navigationDestination(for: Recipe.self) { recipe in
+                RecipeDetail(recipe: recipe)
+            }
+            .searchable(text: $search)
+            .overlay {
+                if recipes.isEmpty {
+                    ContentUnavailableView.search(text: search)
+                }
+            }
+        }
+    }
+}
+
+#Preview {
+    ContentView()
+}</code></pre></div></details>
       <p class="see">Type "pa": Pasta and Pancakes. Type "zzz": a "No results" screen.</p></li>
   </ol>
 
@@ -780,6 +1164,123 @@ struct RecipeDetail: View {
     <li>Add a toolbar <code>Picker</code> to sort by time or by name. <span class="lvl">easy</span></li>
     <li>Add favourites: <code>@State private var favorites: Set&lt;UUID&gt; = []</code> in ContentView, a heart button in the detail that toggles it (pass a <code>Binding</code>), and a heart in favourite rows. <span class="lvl">harder</span></li>
   </ol></div>
+  <div class="act chl"><h3>Stuck? Answers</h3><details class="ans"><summary>👀 Show me: challenge 1, difficulty colours</summary><p>In <code>Recipe.swift</code>, change <code>import Foundation</code> to <code>import SwiftUI</code> and add this at the bottom. In the row use <code>recipe.difficulty.color.gradient</code> instead of <code>.orange.gradient</code>.</p><div class="code"><pre data-file="Recipe.swift"><code>extension Difficulty {
+    var color: Color {
+        switch self {
+        case .easy: .green
+        case .medium: .orange
+        case .hard: .red
+        }
+    }
+}</code></pre></div></details><details class="ans"><summary>👀 Show me: challenge 2, sort picker</summary><div class="code"><pre data-file="ContentView.swift"><code>import SwiftUI
+
+struct ContentView: View {
+    @State private var search = ""
+    @State private var byName = false
+
+    private var recipes: [Recipe] {
+        let sorted = Recipe.samples.sorted {
+            byName ? $0.name &lt; $1.name : $0.minutes &lt; $1.minutes
+        }
+        if search.isEmpty { return sorted }
+        return sorted.filter { $0.name.localizedStandardContains(search) }
+    }
+
+    var body: some View {
+        NavigationStack {
+            List(recipes) { recipe in
+                NavigationLink(value: recipe) {
+                    RecipeRow(recipe: recipe)
+                }
+            }
+            .navigationTitle("Recipes")
+            .navigationDestination(for: Recipe.self) { recipe in
+                RecipeDetail(recipe: recipe)
+            }
+            .searchable(text: $search)
+            .toolbar {
+                Picker("Sort", selection: $byName) {
+                    Text("Time").tag(false)
+                    Text("Name").tag(true)
+                }
+            }
+            .overlay {
+                if recipes.isEmpty {
+                    ContentUnavailableView.search(text: search)
+                }
+            }
+        }
+    }
+}
+
+#Preview {
+    ContentView()
+}</code></pre></div></details><details class="ans"><summary>👀 Show me: challenge 3, favourites</summary><div class="code"><pre data-file="ContentView.swift"><code>import SwiftUI
+
+struct ContentView: View {
+    @State private var search = ""
+    @State private var favorites: Set&lt;UUID&gt; = []
+
+    private var recipes: [Recipe] {
+        let sorted = Recipe.samples.sorted { $0.minutes &lt; $1.minutes }
+        if search.isEmpty { return sorted }
+        return sorted.filter { $0.name.localizedStandardContains(search) }
+    }
+
+    var body: some View {
+        NavigationStack {
+            List(recipes) { recipe in
+                NavigationLink(value: recipe) {
+                    HStack {
+                        RecipeRow(recipe: recipe)
+                        Spacer()
+                        if favorites.contains(recipe.id) {
+                            Image(systemName: "heart.fill")
+                                .foregroundStyle(.red)
+                        }
+                    }
+                }
+            }
+            .navigationTitle("Recipes")
+            .navigationDestination(for: Recipe.self) { recipe in
+                RecipeDetail(recipe: recipe, favorites: $favorites)
+            }
+            .searchable(text: $search)
+            .overlay {
+                if recipes.isEmpty {
+                    ContentUnavailableView.search(text: search)
+                }
+            }
+        }
+    }
+}
+
+#Preview {
+    ContentView()
+}</code></pre></div><div class="code"><pre data-file="RecipeDetail.swift"><code>import SwiftUI
+
+struct RecipeDetail: View {
+    let recipe: Recipe
+    @Binding var favorites: Set&lt;UUID&gt;
+
+    var body: some View {
+        VStack(spacing: 16) {
+            Image(systemName: recipe.symbol)
+                .font(.system(size: 80))
+                .foregroundStyle(.orange)
+            Text(recipe.name)
+                .font(.largeTitle.bold())
+            Button("Favourite", systemImage: favorites.contains(recipe.id) ? "heart.fill" : "heart") {
+                if favorites.contains(recipe.id) {
+                    favorites.remove(recipe.id)
+                } else {
+                    favorites.insert(recipe.id)
+                }
+            }
+        }
+        .padding()
+    }
+}</code></pre></div></details></div>
   <div class="quiz" data-q="recipes"></div>
 </div></section>
 
@@ -801,6 +1302,8 @@ struct RecipeDetail: View {
       <ul class="chips"><li>SwiftData</li><li>@Model</li><li>@Query</li><li>Computed properties</li><li>Calendar</li><li>Alerts</li></ul>
     </div>
   </div>
+
+  <div class="simple"><h3>In simple words</h3><div class="g"><div class="sc"><i aria-hidden="true">🗄️</i><b>Database</b><span>Where the app keeps things after you close it.</span></div><div class="sc"><i aria-hidden="true">🏷️</i><b>@Model</b><span>"Save objects of this kind."</span></div><div class="sc"><i aria-hidden="true">📥</i><b>@Query</b><span>"Give me all saved items, and tell me when they change."</span></div><div class="sc"><i aria-hidden="true">➕</i><b>context</b><span>The worker that adds and deletes items.</span></div></div></div>
 
   <h2>Build it</h2>
   <ol class="st">
@@ -958,6 +1461,8 @@ struct ContentView: View {
       <ul class="chips"><li>Text styles</li><li>Spacing</li><li>SF Symbols</li><li>Liquid Glass</li><li>Haptics</li><li>Accessibility</li></ul>
     </div>
   </div>
+
+  <div class="simple"><h3>In simple words</h3><div class="g"><div class="sc"><i aria-hidden="true">📏</i><b>Spacing</b><span>Use the same few gaps everywhere. It looks calm and tidy.</span></div><div class="sc"><i aria-hidden="true">🔤</i><b>Text styles</b><span>Say "headline", not "17 points". Then big-text users are fine too.</span></div><div class="sc"><i aria-hidden="true">🌗</i><b>Semantic colours</b><span>.secondary picks the right grey for light and dark by itself.</span></div><div class="sc"><i aria-hidden="true">✨</i><b>Feedback</b><span>A small animation or vibration tells you the tap worked.</span></div></div></div>
 
   <h2>Build it</h2>
   <ol class="st">
@@ -1255,6 +1760,8 @@ struct ContentView: View {
     </div>
   </div>
 
+  <div class="simple"><h3>In simple words</h3><div class="g"><div class="sc"><i aria-hidden="true">✉️</i><b>Request</b><span>Your app sends a web address and gets text back.</span></div><div class="sc"><i aria-hidden="true">🧩</i><b>JSON</b><span>That text, organised as names and values, like a Python dict.</span></div><div class="sc"><i aria-hidden="true">⏳</i><b>await</b><span>"Wait here for the answer, but keep the screen alive."</span></div><div class="sc"><i aria-hidden="true">🚦</i><b>States</b><span>The screen is always one of: loading, showing, or error.</span></div></div></div>
+
   <h2>Build it</h2>
   <ol class="st">
     <li><p>New Multiplatform App project <code>Weather</code>. For the Mac: <b>Signing &amp; Capabilities → App Sandbox → Outgoing Connections (Client)</b>. Then open this in Safari to see the JSON:</p>
@@ -1511,6 +2018,8 @@ struct DailyCard: View {
     </div>
   </div>
 
+  <div class="simple"><h3>In simple words</h3><div class="g"><div class="sc"><i aria-hidden="true">🖥️</i><b>Split view</b><span>List on the left, details on the right. On iPhone, one at a time.</span></div><div class="sc"><i aria-hidden="true">⚙️</i><b>Settings</b><span>The Mac window that opens with ⌘,.</span></div><div class="sc"><i aria-hidden="true">💾</i><b>@AppStorage</b><span>A tiny note the app keeps, like "sort by name: yes".</span></div><div class="sc"><i aria-hidden="true">🔀</i><b>#if os()</b><span>Code that exists only on Mac, or only on iPhone.</span></div></div></div>
+
   <h2>Build it</h2>
   <ol class="st">
     <li><p>Open your Habits project. Add <code>HabitDetail.swift</code>:</p>
@@ -1620,6 +2129,79 @@ struct HabitDetail: View {
 +        context.delete(habit)
 +    }
 }</code></pre></div>
+      <details class="full"><summary>Lost? Show the whole file</summary><div class="code"><pre data-file="ContentView.swift"><code>import SwiftUI
+import SwiftData
+
+struct ContentView: View {
+    @Environment(\.modelContext) private var context
+    @Query(sort: \Habit.createdAt) private var habits: [Habit]
+    @State private var showingAdd = false
+    @State private var selection: Habit?
+    @AppStorage("sortByName") private var sortByName = false
+
+    private var doneToday: Int { habits.filter { $0.isDone() }.count }
+
+    private var sortedHabits: [Habit] {
+        sortByName ? habits.sorted { $0.name.localizedCompare($1.name) == .orderedAscending } : habits
+    }
+
+    var body: some View {
+        NavigationSplitView {
+            List(selection: $selection) {
+                Section {
+                    TodayHeader(done: doneToday, total: habits.count)
+                }
+                Section("Today") {
+                    ForEach(sortedHabits) { habit in
+                        HabitRow(habit: habit)
+                            .tag(habit)
+                            .contextMenu {
+                                Button("Delete", systemImage: "trash", role: .destructive) {
+                                    delete(habit)
+                                }
+                            }
+                    }
+                }
+            }
+            .overlay {
+                if habits.isEmpty {
+                    ContentUnavailableView {
+                        Label("No habits yet", systemImage: "checkmark.circle")
+                    } description: {
+                        Text("Small things, every day.")
+                    } actions: {
+                        Button("Add a habit") { showingAdd = true }
+                            .buttonStyle(.glassProminent)
+                    }
+                }
+            }
+            .navigationTitle("Habits")
+            .toolbar {
+                Button("Add habit", systemImage: "plus") { showingAdd = true }
+                    .keyboardShortcut("n")
+            }
+        } detail: {
+            if let selection {
+                HabitDetail(habit: selection)
+            } else {
+                ContentUnavailableView("Pick a habit", systemImage: "sidebar.left")
+            }
+        }
+        .sheet(isPresented: $showingAdd) {
+            AddHabitView()
+        }
+    }
+
+    private func delete(_ habit: Habit) {
+        if selection == habit { selection = nil }
+        context.delete(habit)
+    }
+}
+
+#Preview {
+    ContentView()
+        .modelContainer(for: Habit.self, inMemory: true)
+}</code></pre></div></details>
       <p class="see">Remove the old <code>.onDelete</code>; the context menu replaces it. On iPhone, tapping a row now pushes the detail.</p></li>
     <li><p>Add a Mac window size and a Settings window in <code>HabitsApp.swift</code>:</p>
       <div class="code"><pre data-file="HabitsApp.swift"><code>@main
@@ -1688,6 +2270,8 @@ struct HabitsApp: App {
       <ul class="chips"><li>Debugging</li><li>Claude Agent</li><li>Plan, then build</li><li>Code review</li><li>Design review</li></ul>
     </div>
   </div>
+
+  <div class="simple"><h3>In simple words</h3><div class="g"><div class="sc"><i aria-hidden="true">🐞</i><b>Debugging</b><span>Finding out why it does something you did not expect.</span></div><div class="sc"><i aria-hidden="true">⏸️</i><b>Breakpoint</b><span>A pause button on a line of code.</span></div><div class="sc"><i aria-hidden="true">🤖</i><b>Agent</b><span>An AI that can change your project. You still check its work.</span></div><div class="sc"><i aria-hidden="true">🔎</i><b>Review</b><span>Reading code to find mistakes before they bite.</span></div></div></div>
 
   <h2>Debug faster</h2>
   <ol class="st">
@@ -2120,6 +2704,302 @@ $('#doneBtn').addEventListener('click',e=>{const id=e.currentTarget.dataset.id;i
 menu.addEventListener('click',()=>{const o=side.classList.toggle('open');menu.setAttribute('aria-expanded',String(o))});
 addEventListener('hashchange',route);
 progress();route();
+}
+</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- plain-English meaning of each code line. First match wins. ---- */
+const R=[
+[/^history\.append/,'Add this roll to the end of the history list.'],
+[/^Double\(billText\)/,'Turn the typed text into a number. If that is not possible, use 0.'],
+[/^bill \*/,'The bill plus the tip.'],
+[/^Recipe\.samples\.sorted/,'The example recipes, shortest cooking time first.'],
+[/^byName \?/,'If sorting by name compare names, otherwise compare minutes.'],
+[/^favorites\.remove/,'Take this recipe out of the favourites.'],
+[/^favorites\.insert/,'Add this recipe to the favourites.'],
+[/^completedDays\.contains/,'Is this day in the list of finished days?'],
+[/trimmingCharacters/,'The typed name without spaces at the start and end.'],
+[/^in: \.rect/,'The shape of that background: a rectangle with rounded corners.'],
+[/^habits\.filter/,'Count only the habits that are done today.'],
+[/^components\.queryItems/,'Start the list of settings for the web address.'],
+[/^formatter\.locale/,'Read the date the same way on every device.'],
+[/^formatter\.dateFormat/,'The date is written as year-month-day.'],
+[/^Calendar\.current\.date/,'Work out the date that many days back.'],
+[/^sortByName \?/,'If the setting is on, sort by name; otherwise keep the normal order.'],
+[/^delete\(habit\)/,'Call the delete function below for this habit.'],
+[/^\} detail:/,'Now describe the right-hand side: the details.'],
+[/^@Published/,'The old way to say "tell the screen when this changes".'],
+[/^NavigationView/,'The old, outdated title-bar container. NavigationStack replaces it.'],
+[/^model\.notes\.append/,'Add a new note to the list.'],
+[/^model\.notes\.first!/,'Take the first note. The ! crashes the app if there is none.'],
+[/^model\.notes\.first/,'Take the first note, or a fallback text if there is none.'],
+[/^\/\/\/?\s*(.*)/,'A comment: a note for people. The app ignores it.'],
+[/^import SwiftUI$/,'Bring in SwiftUI, Apple\'s toolkit for drawing screens. Like #include in C or import in Python.'],
+[/^import SwiftData$/,'Bring in SwiftData, Apple\'s toolkit for saving data on the device.'],
+[/^import (\w+)/,'Bring in $1, a toolkit this file needs.'],
+[/^@main$/,'The app starts here, like main() in C.'],
+[/^struct (\w+): App/,'$1 is the app itself.'],
+[/^struct (\w+): View/,'Make a new screen piece called $1. Everything between its { } belongs to it.'],
+[/^struct (\w+): .*Decodable/,'$1 is a shape for data that arrives as JSON.'],
+[/^struct (\w+): .*(Identifiable|Hashable)/,'$1 groups values together, like a C struct. The words after : are promises, such as "each one has an id".'],
+[/^struct (\w+)/,'$1 groups values together, like a C struct.'],
+[/^enum CodingKeys/,'A table that says which JSON name fills which property.'],
+[/^enum (\w+)/,'$1 is a fixed list of choices. A value is exactly one of them.'],
+[/^extension (\w+)/,'Add more abilities to $1 without changing its original code.'],
+[/^(final )?class (\w+)/,'$2 is a class: one shared object that many screens can read and change.'],
+[/^var body: some Scene/,'Says which windows the app has.'],
+[/^var body: some View/,'body is what you SEE. Only things that appear on screen go inside it.'],
+[/^@State private var (\w+)\s*(?::[^=]*)?=/,'$1 is a value this screen remembers. When it changes, the screen redraws by itself.'],
+[/^@State private var (\w+)/,'$1 is a value this screen remembers and watches.'],
+[/^@Bindable var (\w+)/,'This view got $1 from its parent and is allowed to change it.'],
+[/^@Binding var (\w+)/,'$1 really lives in the parent view. Changing it here changes it there.'],
+[/^@Environment\(\\\.modelContext\)/,'context is your handle to the database: use it to add and delete.'],
+[/^@Environment\(\\\.dismiss\)/,'dismiss() closes this pop-up screen.'],
+[/^@Query/,'Ask the database for all saved items, sorted. The list updates by itself.'],
+[/^@AppStorage\("(\w+)"\)/,'A small setting saved under the name "$1". It is still there after restarting the app.'],
+[/^@Observable/,'Makes the screen notice when values inside the next class change.'],
+[/^@Model/,'Tells SwiftData to save objects of the next class in the database.'],
+[/^@MainActor/,'Keep the next thing on the main thread, the one that draws the screen.'],
+[/^#Preview\("(.*)"\)/,'An extra preview tab named "$1". It only affects Xcode, not your real app.'],
+[/^#Preview/,'Shows this screen in the panel on the right while you code. It is not part of the app.'],
+[/^#if os\(iOS\)/,'Only include the next lines when building for iPhone or iPad.'],
+[/^#if os\(macOS\)/,'Only include the next lines when building for Mac.'],
+[/^#endif/,'End of the "only for this system" part.'],
+[/^VStack(\(.*spacing: (\d+))?/,'VStack = stack things Vertically, one under another.'],
+[/^HStack/,'HStack = place things side by side, left to right.'],
+[/^ZStack/,'ZStack = put things on top of each other, like layers.'],
+[/^NavigationStack/,'Gives you a title bar and lets you go to another screen and back.'],
+[/^NavigationSplitView/,'A sidebar plus a detail area. On iPhone it becomes one screen at a time.'],
+[/^NavigationLink/,'Makes this row tappable. Tapping opens another screen.'],
+[/^ScrollView/,'Lets the content scroll when it is too tall.'],
+[/^Form/,'A settings-style list for inputs.'],
+[/^List/,'A scrolling list of rows.'],
+[/^Section\("(.*)"\)/,'A group of rows with the heading "$1".'],
+[/^Section/,'A group of rows.'],
+[/^ForEach/,'Repeat what is inside once for every item, like a for loop.'],
+[/^LazyVGrid/,'A grid: items fill row after row.'],
+[/^ViewThatFits/,'Try the first layout. If it is too wide, use the next one.'],
+[/^Image\(systemName:/,'Show a built-in Apple icon (an SF Symbol). The name in quotes picks which one.'],
+[/^Text\(.*\\\(/,'Show text. \\( ) puts a value inside the text, like an f-string in Python.'],
+[/^Text\(/,'Show this text on screen.'],
+[/^TextField/,'A box the user can type into. The $ lets the box change your value.'],
+[/^Picker/,'Lets the user choose one option. $ means the choice is written back to your value.'],
+[/^Stepper/,'A − and + control that changes a number.'],
+[/^Toggle/,'An on/off switch.'],
+[/^Button\("([^"]*)"/,'A button that says "$1". The code inside { } runs when you tap it.'],
+[/^Button\b/,'A button. The code inside { } runs when you tap it.'],
+[/^Label\(/,'An icon and a text together.'],
+[/^label: \{|^\} label: \{/,'Now describe what the button looks like.'],
+[/^description:|^\} description:/,'The smaller explanation text of the empty screen.'],
+[/^actions:|^\} actions:/,'Buttons shown on the empty screen.'],
+[/^Spacer/,'Empty space that pushes things apart.'],
+[/^Divider/,'A thin separating line.'],
+[/^Circle\(\)/,'Draw a circle.'],
+[/^ProgressView/,'A spinning "loading" indicator.'],
+[/^ContentUnavailableView/,'A friendly "nothing here" screen.'],
+[/^ToolbarItem/,'One button in the top bar; "placement" says where.'],
+[/^LinearGradient|startPoint:/,'A background that fades from one colour to another.'],
+[/^WindowGroup/,'The app\'s main window.'],
+[/^Settings \{/,'The Mac Settings window (opens with ⌘,).'],
+[/^\.font\(\.system\(size/,'Set an exact text or icon size. Bigger number, bigger thing.'],
+[/^\.font\(/,'Change the text style: size and weight.'],
+[/^\.fontWeight/,'Make the text thicker or thinner.'],
+[/^\.foregroundStyle/,'Set the colour of the thing above.'],
+[/^\.background\(/,'Put a colour or shape behind the thing above.'],
+[/^\.fill\(/,'Paint the inside of the shape.'],
+[/^\.padding/,'Add empty space around the thing above.'],
+[/^\.frame\(minWidth|^\.frame\(maxWidth/,'Set the smallest or largest size allowed.'],
+[/^\.frame/,'Set the width and height.'],
+[/^\.imageScale/,'Make the icon a bit bigger or smaller.'],
+[/^\.buttonStyle\(\.glass/,'Give the button Apple\'s see-through "Liquid Glass" look.'],
+[/^\.buttonStyle/,'Choose how the button looks.'],
+[/^\.controlSize/,'Make the control bigger or smaller.'],
+[/^\.pickerStyle/,'Show the choices as a row of segments.'],
+[/^\.navigationTitle/,'The big title at the top of the screen.'],
+[/^\.navigationDestination/,'Says which screen to open when a row is tapped.'],
+[/^\.searchable/,'Adds a search bar. What you type goes into the value.'],
+[/^\.overlay/,'Draw something on top of the view above.'],
+[/^\.contentTransition/,'Animate smoothly when the content changes.'],
+[/^\.animation/,'Animate whenever this value changes.'],
+[/^\.sensoryFeedback/,'A little vibration on iPhone when the value changes.'],
+[/^\.accessibilityLabel/,'What VoiceOver reads aloud for people who can\'t see the button.'],
+[/^\.accessibilityElement/,'Let VoiceOver read the whole group as one thing.'],
+[/^\.contextMenu/,'A menu shown when you right-click or press and hold.'],
+[/^\.toolbar/,'Put buttons in the top bar.'],
+[/^\.keyboardShortcut/,'A keyboard shortcut for this button.'],
+[/^\.keyboardType/,'Show a number keyboard on iPhone.'],
+[/^\.sheet/,'A pop-up screen that appears when the value is true.'],
+[/^\.alert/,'A small pop-up message that appears when the value is true.'],
+[/^\.tag/,'The value that is selected when this item is picked.'],
+[/^\.onDelete/,'What to do when the user swipes to delete.'],
+[/^\.onTapGesture/,'What to do when this is tapped.'],
+[/^\.task/,'Run this loading work when the screen appears.'],
+[/^\.refreshable/,'Pull down to reload.'],
+[/^\.modelContainer/,'Create the database for the app.'],
+[/^\.defaultSize/,'The starting window size on Mac.'],
+[/^\.disabled/,'Grey the button out while this is true.'],
+[/^\.trim/,'Draw only part of the circle: this makes a progress ring.'],
+[/^\.stroke/,'Draw only the outline.'],
+[/^\.rotationEffect/,'Rotate it.'],
+[/^\.monospacedDigit/,'All digits get the same width, so numbers don\'t jump.'],
+[/^\.symbolRenderingMode/,'Show the icon in its own colours.'],
+[/^\.glassEffect/,'Put see-through glass behind the thing above.'],
+[/^\.contentShape/,'Make the whole area tappable, not only the drawing.'],
+[/^\.preferredColorScheme/,'Force light or dark mode.'],
+[/^\.dynamicTypeSize/,'Test with very large text.'],
+[/^\.environment/,'Share this object with all views inside.'],
+[/^\./,'A modifier: it changes the thing written just above it.'],
+[/^return\b/,'Give this result back and stop here.'],
+[/^switch /,'Look at the value and jump to the matching case, like switch in C (no break needed).'],
+[/^case \.loading:/,'What to show while loading.'],
+[/^case \.loaded/,'What to show when the data arrived.'],
+[/^case \.failed/,'What to show when something went wrong.'],
+[/^case (loading|loaded|failed)/,'One of the possible states.'],
+[/^case [a-z]+(, [a-z]+)*$/,'The possible choices.'],
+[/^case \w+ = "/,'This property is filled from the JSON name in quotes.'],
+[/^case time$/,'This name is the same in the JSON.'],
+[/^case ([^:]+):/,'If the value is $1, do what follows.'],
+[/^default:/,'If no case above matched, use this.'],
+[/^if let (\w+)/,'If there is a $1 (not empty), use it here.'],
+[/^if /,'Only do what is inside when this is true.'],
+[/^\} else \{|^else/,'Otherwise, do this instead.'],
+[/^guard /,'Check something first. If it is missing, leave early.'],
+[/^for /,'Repeat for every item.'],
+[/^while /,'Keep repeating while this is true.'],
+[/^do \{/,'Try the next lines. If one fails, jump to catch.'],
+[/^\} catch|^catch/,'This runs when something inside "do" failed.'],
+[/^init\(/,'Sets up a new object with its starting values.'],
+[/^self\.(\w+)\s*=/,'Store the starting value of $1.'],
+[/^(private )?func (\w+)/,'A function called $2: a named block of code you can run later.'],
+[/^(private )?static (let|func|var)/,'Belongs to the type itself, not to one object.'],
+[/^(private )?var (\w+):[^=]*\{$/,'$2 is worked out fresh each time you use it (a computed value).'],
+[/^let (\w+) = UUID\(\)/,'$1 gets a unique random code, so items can be told apart.'],
+[/^let (\w+): (\S+)$/,'$1 is a fixed value of type $2, given when this is created.'],
+[/^(private\(set\) )?var (\w+): (\S+)$/,'$2 holds a value of type $3 that can change.'],
+[/^(private )?(static )?let (\w+)/,'$3 is a constant: set once, never changed.'],
+[/^(private(\(set\))? )?var (\w+)/,'$3 is a variable: its value can change.'],
+[/try await/,'Fetch or wait without freezing the screen. "try" means it can fail.'],
+[/^context\.insert/,'Add a new item to the database.'],
+[/^context\.delete/,'Delete this item from the database.'],
+[/value = Int\.random/,'Pick a random whole number from 1 to 6 and store it.'],
+[/^withAnimation/,'Animate the changes made inside.'],
+[/^URLQueryItem/,'One setting added to the web address.'],
+[/^City\(/,'One city with its position on the map.'],
+[/^Recipe\(/,'One example recipe.'],
+[/completedDays\.(append|removeAll)/,'Add or remove that day from the finished days.'],
+[/^(\w+)\s*\+=/,'Add to $1.'],
+[/^(\w+)\s*=\s*/,'Put a new value into $1.'],
+[/^(TodayHeader|HabitRow|RecipeRow|RecipeDetail|BillInputs|CurrentCard|DailyCard|AddHabitView|HabitDetail|ContentView|SortToggle)\b/,'Show your own view $1 here.'],
+[/^\w+\.toggle\(/,'Flip it: done becomes not done, and back.'],
+[/^dismiss\(\)/,'Close this pop-up.'],
+[/^"[^"]*"/,'A list of texts.'],
+[/^Int\(|^\?\?/,'A small calculation.']
+];
+function meaning(lines,i){
+  const t=lines[i].trim();
+  if(!t)return 'An empty line. It only makes the code easier to read.';
+  if(/^[\]\)\}]+[,]?$/.test(t)){
+    const ind=lines[i].search(/\S/);
+    for(let j=i-1;j>=0;j--){const u=lines[j].trim();if(u&&lines[j].search(/\S/)<=ind&&/[\{\[\(]$/.test(u))return 'Closes the part that started with: '+u}
+    return 'Closes a part that was opened above.';
+  }
+  for(const [re,say] of R){const m=t.match(re);if(m)return say.replace(/\$(\d)/g,(_,n)=>m[n]||'')}
+  return '';
+}
+window.courseMeaning=meaning;
+
+/* ---- "where does this go" label + explainer under every Swift block ---- */
+$$('.code pre').forEach(pre=>{
+  if(pre.dataset.plain==='1')return;
+  const file=pre.dataset.file||'',spans=$$('.ln',pre),lines=spans.map(s=>s.textContent===' '?'':s.textContent);
+  const first=(lines.find(l=>l.trim())||'').trim();
+  let where='';
+  if(/AI-written|fixed/.test(file))where='Just read this one. No need to type it.';
+  else if(first.startsWith('import '))where='📄 Whole file: open '+file+', press ⌘A, then paste.';
+  else where='✂️ Only a PART of '+file+'. Don\'t delete the rest: change just the yellow lines.';
+  if(/^struct ContentView/.test(first))where='✂️ Replace your struct ContentView with this. Keep "import SwiftUI" above and "#Preview" below.';
+  const w=document.createElement('p');w.className='where';w.textContent=where;pre.before(w);
+  const ex=document.createElement('div');ex.className='ex';
+  ex.innerHTML='<p aria-live="polite">👆 Tap any line to see what it means.</p><button type="button" class="play">▶ Explain step by step</button><button type="button" class="back" hidden>← Back</button><button type="button" class="stop" hidden>✕ Close</button><small></small>';
+  pre.after(ex);
+  const [say,play,back,stop,count]=ex.children;
+  const hasAdd=spans.some(s=>s.classList.contains('add'));
+  const steps=lines.map((l,i)=>i).filter(i=>/[A-Za-z]/.test(lines[i])&&(!hasAdd||spans[i].classList.contains('add')));
+  let at=-1;
+  function show(i){
+    spans.forEach(s=>s.classList.remove('cur'));spans[i].classList.add('cur');
+    say.textContent=meaning(lines,i)||'Part of the line above.';
+    say.classList.remove('new');void say.offsetWidth;say.classList.add('new');
+    const s=spans[i],top=s.offsetTop;if(pre.scrollHeight>pre.clientHeight)pre.scrollTop=top-pre.clientHeight/2;
+  }
+  function step(n){
+    at=(n+steps.length)%steps.length;show(steps[at]);
+    count.textContent=(at+1)+' of '+steps.length;play.textContent='Next →';back.hidden=stop.hidden=false;
+    const r=spans[steps[at]].getBoundingClientRect();
+    if(r.top<70||r.bottom>innerHeight-130)scrollBy({top:r.top-innerHeight/3,behavior:calm?'auto':'smooth'});
+  }
+  play.onclick=()=>step(at+1);back.onclick=()=>step(at-1);
+  stop.onclick=()=>{at=-1;spans.forEach(s=>s.classList.remove('cur'));say.textContent='👆 Tap any line to see what it means.';count.textContent='';play.textContent='▶ Explain step by step';back.hidden=stop.hidden=true};
+  spans.forEach((s,i)=>{if(!lines[i].trim())return;s.tabIndex=0;const go=()=>{if(getSelection().toString())return;show(i);count.textContent=''};s.onclick=go;s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+});
+
+/* ---- file map ---- */
+$$('.map').forEach(map=>{
+  const say=map.nextElementSibling;
+  $$('button',map).forEach(b=>b.onclick=()=>{$$('button',map).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');say.textContent=b.dataset.say;say.classList.remove('go');void say.offsetWidth;say.classList.add('go')});
+});
+
+/* ---- live phone previews ---- */
+const demo=(page,hint,build)=>{const mk=$('#p-'+page+' .prev .mk');if(!mk)return;const box=document.createElement('div');mk.before(box);box.append(mk);const t=document.createElement('span');t.className='try';t.textContent=hint;box.append(t);build(mk)};
+const die=n=>{const p={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[n];return '<svg width="96" height="96" viewBox="0 0 90 90" role="img" aria-label="die showing '+n+'"><rect x="5" y="5" width="80" height="80" rx="18" fill="#ff9500"/>'+p.map(i=>'<circle cx="'+(25+i%3*20)+'" cy="'+(25+Math.floor(i/3)*20)+'" r="7" fill="#fff"/>').join('')+'</svg>'};
+demo('dice','👆 Tap Roll, it works',mk=>{
+  mk.innerHTML='<div class="ctr"><div>'+die(5)+'</div><b style="font-size:15px">You rolled 5</b><button type="button" class="pill" style="background:#ff9500;color:#fff;padding:7px 20px">Roll</button></div>';
+  const [art,txt,btn]=$('.ctr',mk).children;
+  btn.onclick=()=>{const n=1+Math.floor(Math.random()*6);art.classList.remove('shake');void art.offsetWidth;art.classList.add('shake');art.innerHTML=die(n);txt.textContent='You rolled '+n+(n===6?' 🎉':n===1?' 😬':'')};
+});
+demo('tips','👆 Change the tip and people',mk=>{
+  mk.innerHTML='<div class="tt">Split the bill</div><div class="grp"><div class="r"><i>Bill</i><span>$48.50</span></div><div class="r"><i style="display:flex;gap:3px">'+[10,15,20].map(n=>'<button type="button" data-tip="'+n+'" style="flex:1;border-radius:6px;padding:3px 0">'+n+'%</button>').join('')+'</i></div><div class="r"><i class="ppl"></i><button type="button" data-d="-1" style="font-size:18px;padding:0 6px">−</button><button type="button" data-d="1" style="font-size:18px;padding:0 6px">+</button></div></div><div class="grp"><div class="r" style="display:block"><em>Each person pays</em><b class="out" style="font-size:24px;display:block"></b></div></div>';
+  let tip=15,n=2;const draw=()=>{$$('[data-tip]',mk).forEach(b=>b.style.background=+b.dataset.tip===tip?'#f05138':'#eee');$$('[data-tip]',mk).forEach(b=>b.style.color=+b.dataset.tip===tip?'#fff':'#111');$('.ppl',mk).textContent=n+(n>1?' people':' person');const o=$('.out',mk);o.textContent='$'+(48.5*(1+tip/100)/n).toFixed(2);o.style.animation='none';void o.offsetWidth;o.style.animation='pop .35s'};
+  $$('[data-tip]',mk).forEach(b=>b.onclick=()=>{tip=+b.dataset.tip;draw()});$$('[data-d]',mk).forEach(b=>b.onclick=()=>{n=Math.min(20,Math.max(1,n+ +b.dataset.d));draw()});draw();
+});
+demo('recipes','👆 Type "pa" in Search',mk=>{
+  mk.innerHTML='<div class="tt">Recipes</div><input placeholder="Search" aria-label="Search recipes"><div class="grp"></div>';
+  const all=[['Iced coffee',5,'☕'],['Pasta',15,'🍝'],['Pancakes',20,'🥞'],['Grilled fish',25,'🐟'],['Carrot soup',35,'🥕']];
+  const draw=q=>{const f=all.filter(r=>r[0].toLowerCase().includes(q.toLowerCase()));$('.grp',mk).innerHTML=f.length?f.map((r,i)=>'<div class="r" style="animation:rise .3s '+i*.05+'s both"><span class="ic" style="background:#ff9500;display:grid;place-items:center">'+r[2]+'</span><i><b>'+r[0]+'</b><em>'+r[1]+' min</em></i></div>').join(''):'<div class="r"><i>No results 🔍</i></div>'};
+  $('input',mk).oninput=e=>draw(e.target.value);draw('');
+});
+const habits=[['Drink water','#0a84ff','💧',12,true],['Read 20 pages','#34c759','📖',4,true],['Go for a run','#ff9500','🏃',0,false]];
+const habitDemo=(page,fancy)=>demo(page,'👆 Tick the habits',mk=>{
+  const st=habits.map(h=>h[4]);
+  mk.innerHTML='<div class="tt">Habits</div>'+(fancy?'<div class="grp"><div class="r" style="padding:8px"><svg width="36" height="36" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="20" fill="none" stroke="#e5e5ea" stroke-width="7"/><circle class="ring" cx="26" cy="26" r="20" fill="none" stroke="#f05138" stroke-width="7" stroke-linecap="round" stroke-dasharray="126" transform="rotate(-90 26 26)" style="transition:stroke-dashoffset .5s,stroke .5s"/></svg><i><b class="sum"></b><em class="left"></em></i></div></div>':'')+'<div class="grp">'+habits.map((h,i)=>'<div class="r">'+(fancy?'<span class="ic" style="background:'+h[1]+';display:grid;place-items:center">'+h[2]+'</span>':'')+'<i><b>'+h[0]+'</b><em></em></i><button type="button" data-i="'+i+'" aria-label="Toggle '+h[0]+'"></button></div>').join('')+'</div>';
+  const draw=()=>{$$('[data-i]',mk).forEach(b=>{const i=+b.dataset.i,h=habits[i],d=st[i],streak=h[3]-(h[4]?1:0)+(d?1:0);if(fancy){b.className='ck'+(d?' on':'');b.style.cssText='width:18px;height:18px;border-radius:50%;color:#fff;font-size:11px;'+(d?'background:'+h[1]:'border:1.6px solid #c7c7cc');b.textContent=d?'✓':''}else{b.textContent=d?'Done':'Mark';b.style.color='#0a62d0'}$('em',b.parentElement).textContent=streak?streak+' day streak':'Start today'});
+    if(fancy){const n=st.filter(Boolean).length,r=$('.ring',mk);r.style.strokeDashoffset=126-126*n/3;r.style.stroke=n===3?'#34c759':'#f05138';$('.sum',mk).textContent=n+' of 3 done';$('.left',mk).textContent=n===3?'All done! 🎉':(3-n)+' to go'}};
+  $$('[data-i]',mk).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;st[i]=!st[i];draw();b.style.animation='none';void b.offsetWidth;b.style.animation='pop .35s'});draw();
+});
+habitDemo('habits-data',false);habitDemo('habits-design',true);
+demo('weather','👆 Tap the city name',mk=>{
+  const c=[['London',21,12],['Tokyo',27,9],['New York',8,18]];let i=0;
+  const b=$('.tt',mk).nextElementSibling,name=$('b',b),temp=$('div',b),wind=$('em',b);
+  $('svg g',b)?.classList.add('spin');
+  const btn=document.createElement('button');btn.type='button';btn.style.cssText='font-weight:700;font-size:13px;text-decoration:underline';btn.textContent='London';name.replaceWith(btn);
+  btn.onclick=()=>{i=(i+1)%c.length;btn.textContent=c[i][0];temp.textContent=c[i][1]+'°';wind.textContent=c[i][2]+' km/h wind';b.style.animation='none';void b.offsetWidth;b.style.animation='rise .35s'};
+});
+const logo=$('#p-setup .prev .mk svg');if(logo)logo.style.animation='nudge 2s ease-in-out infinite';
+
+/* ---- scroll-in, confetti ---- */
+if(!calm&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);setTimeout(()=>e.target.classList.remove('rv','in'),800)}}),{rootMargin:'0px 0px -40px 0px'});
+  $$('.page .how>div,.page ol.st>li,.page .act,.page .cp,.page .simple,.page .quiz').forEach(el=>{el.classList.add('rv');io.observe(el)});
+}
+function party(){
+  if(calm)return;const col=['#f05138','#ff9500','#34c759','#0a84ff','#af52de','#ffcc00'];
+  for(let i=0;i<70;i++){const p=document.createElement('i');p.className='confetti';p.style.cssText='left:'+Math.random()*100+'vw;background:'+col[i%6]+';--dx:'+(Math.random()*200-100)+'px;animation-delay:'+Math.random()*.5+'s';document.body.append(p);setTimeout(()=>p.remove(),2900)}
+}
+$('#doneBtn').addEventListener('click',e=>{if(e.currentTarget.classList.contains('is'))party()});
+$$('.quiz').forEach(q=>q.addEventListener('click',()=>setTimeout(()=>{const s=$('.score',q);if(s&&s.textContent.includes('Perfect')&&!q.dataset.party){q.dataset.party=1;party()}},0)));
 }
 </script>
 </body>
